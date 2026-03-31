@@ -193,7 +193,8 @@ const ScheduleMaker: React.FC = () => {
         } else {
           alert('No valid entries found in the XLSX file.');
         }
-      } catch {
+      } catch (err) {
+        console.error('XLSX import failed:', err);
         alert('Failed to read the file. Please upload a valid XLSX or XLS file exported from the UE student portal.');
       }
     };
