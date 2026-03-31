@@ -2,7 +2,28 @@ import * as XLSX from 'xlsx';
 import type { AcademicYear, Semester, SubjectType } from './gradeCalculations';
 import { SubjectType as SubjType } from './gradeCalculations';
 
+/** Maximum file size accepted by the parsers (10 MB). */
+export const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024;
+
+/**
+ * Validates the binary signature (magic bytes) of an uploaded file.
+ * Accepts XLSX (ZIP: PK\x03\x04) and legacy XLS (OLE2: D0 CF 11 E0) formats.
+ */
+const validateFileSignature = (buffer: ArrayBuffer): boolean => {
+  if (buffer.byteLength < 4) return false;
+  const b = new Uint8Array(buffer, 0, 4);
+  const isXLSX = b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04;
+  const isXLS  = b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0;
+  return isXLSX || isXLS;
+};
+
 export const parseGradesXLSX = (fileData: ArrayBuffer): AcademicYear[] => {
+  if (fileData.byteLength > MAX_UPLOAD_SIZE_BYTES) {
+    throw new Error('File exceeds the 10 MB size limit.');
+  }
+  if (!validateFileSignature(fileData)) {
+    throw new Error('Invalid file format. Only XLSX and XLS files are accepted.');
+  }
   const workbook = XLSX.read(fileData);
   const sheetName = workbook.SheetNames[0];
   const worksheet = workbook.Sheets[sheetName];
@@ -107,6 +128,12 @@ export interface ScheduleEntry {
 }
 
 export const parseScheduleXLSX = (fileData: ArrayBuffer): ScheduleEntry[] => {
+  if (fileData.byteLength > MAX_UPLOAD_SIZE_BYTES) {
+    throw new Error('File exceeds the 10 MB size limit.');
+  }
+  if (!validateFileSignature(fileData)) {
+    throw new Error('Invalid file format. Only XLSX and XLS files are accepted.');
+  }
   const workbook = XLSX.read(fileData);
   const sheetName = workbook.SheetNames[0];
   const worksheet = workbook.Sheets[sheetName];

@@ -10,7 +10,7 @@ import {
   type Subject, 
   type AcademicYear 
 } from '../../utils/gradeCalculations';
-import { parseGradesXLSX } from '../../utils/fileParsers';
+import { parseGradesXLSX, MAX_UPLOAD_SIZE_BYTES } from '../../utils/fileParsers';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import ToolHeader from '../../components/ui/ToolHeader';
 import GradeSelect from '../../components/ui/GradeSelect';
@@ -187,19 +187,28 @@ const GWACalculator: React.FC = () => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (file.size > MAX_UPLOAD_SIZE_BYTES) {
+      alert('File is too large. Please upload a file smaller than 10 MB.');
+      e.target.value = '';
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (event) => {
       const data = event.target?.result as ArrayBuffer;
-      const importedAYs = parseGradesXLSX(data);
-      
-      if (importedAYs.length > 0) {
-        setAcademicYears(prev => {
-          const merged = mergeAcademicYears(prev, importedAYs);
-          alert(`Successfully imported ${importedAYs.length} academic years/semesters.`);
-          return merged;
-        });
-      } else {
-        alert('No valid academic records found in the XLSX file.');
+      try {
+        const importedAYs = parseGradesXLSX(data);
+        if (importedAYs.length > 0) {
+          setAcademicYears(prev => {
+            const merged = mergeAcademicYears(prev, importedAYs);
+            alert(`Successfully imported ${importedAYs.length} academic years/semesters.`);
+            return merged;
+          });
+        } else {
+          alert('No valid academic records found in the XLSX file.');
+        }
+      } catch {
+        alert('Failed to read the file. Please upload a valid XLSX or XLS file exported from the UE student portal.');
       }
     };
     reader.readAsArrayBuffer(file);
