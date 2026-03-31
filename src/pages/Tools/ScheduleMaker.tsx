@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Plus, Share2, Palette, Download, Check, Save, Trash2, FileUp } from 'lucide-react';
 import ScrollReveal from '../../components/ui/ScrollReveal';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
-import { type ScheduleEntry, parseScheduleXLSX } from '../../utils/fileParsers';
+import { type ScheduleEntry, parseScheduleXLSX, MAX_UPLOAD_SIZE_BYTES } from '../../utils/fileParsers';
 import ToolHeader from '../../components/ui/ToolHeader';
 
 import ScheduleGrid from '../../components/Schedule/ScheduleGrid';
@@ -76,10 +76,12 @@ const ScheduleMaker: React.FC = () => {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#/share/', '');
-      if (hash && hash.length > 10) {
+      // Cap hash length to ~64 KB to prevent memory exhaustion from a crafted URL.
+      const MAX_HASH_LENGTH = 65536;
+      if (hash && hash.length > 10 && hash.length <= MAX_HASH_LENGTH) {
         try {
           const decoded = JSON.parse(atob(hash));
-          if (decoded.entries) {
+          if (decoded && typeof decoded === 'object' && Array.isArray(decoded.entries)) {
             setSharedData(decoded);
             setIsViewOnly(true);
           }
@@ -174,16 +176,26 @@ const ScheduleMaker: React.FC = () => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (file.size > MAX_UPLOAD_SIZE_BYTES) {
+      alert('File is too large. Please upload a file smaller than 10 MB.');
+      e.target.value = '';
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (event) => {
       const data = event.target?.result as ArrayBuffer;
-      const importedEntries = parseScheduleXLSX(data);
-      
-      if (importedEntries.length > 0) {
-        setLocalEntries([...localEntries, ...importedEntries]);
-        alert(`Successfully imported ${importedEntries.length} entries.`);
-      } else {
-        alert('No valid entries found in the XLSX file.');
+      try {
+        const importedEntries = parseScheduleXLSX(data);
+        if (importedEntries.length > 0) {
+          setLocalEntries([...localEntries, ...importedEntries]);
+          alert(`Successfully imported ${importedEntries.length} entries.`);
+        } else {
+          alert('No valid entries found in the XLSX file.');
+        }
+      } catch (err) {
+        console.error('XLSX import failed:', err);
+        alert('Failed to read the file. Please upload a valid XLSX or XLS file exported from the UE student portal.');
       }
     };
     reader.readAsArrayBuffer(file);
