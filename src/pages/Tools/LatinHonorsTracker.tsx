@@ -87,7 +87,7 @@ const LatinHonorsTracker: React.FC = () => {
             <div className="w-px h-12 bg-[var(--border)]" />
             <div className="text-center">
               <p className="font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)] mb-1">Honors Standing</p>
-              <div className={`font-title text-lg ${honorsStatus !== 'None' ? 'text-[var(--c-orange)]' : 'text-[var(--foreground-muted)]'}`}>
+              <div className={`font-title font-bold text-lg ${honorsStatus !== 'None' ? 'text-[var(--c-orange)]' : 'text-[var(--foreground-muted)]'}`}>
                 {honorsStatus}
               </div>
             </div>

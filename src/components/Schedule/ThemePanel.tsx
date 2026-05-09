@@ -16,6 +16,8 @@ interface ThemePanelProps {
 }
 
 const ThemePanel: React.FC<ThemePanelProps> = ({ config, setConfig }) => {
+  type ThemeOption = (typeof THEMES)[keyof typeof THEMES];
+
   return (
     <ScrollReveal animation="fade-up">
       <div className="mb-8 p-6 bg-[var(--surface)] border border-[var(--border)]">
@@ -23,7 +25,7 @@ const ThemePanel: React.FC<ThemePanelProps> = ({ config, setConfig }) => {
            <div>
              <label className="block text-[10px] uppercase font-heading text-[var(--foreground-muted)] mb-3 tracking-widest">Visual Theme</label>
              <div className="grid grid-cols-2 gap-2">
-               {Object.entries(THEMES).map(([key, t]: [string, any]) => (
+               {Object.entries(THEMES).map(([key, t]: [string, ThemeOption]) => (
                  <button 
                    key={key}
                    onClick={() => setConfig({...config, theme: key})}

@@ -28,8 +28,7 @@ export const parseGradesXLSX = (fileData: ArrayBuffer): AcademicYear[] => {
   const sheetName = workbook.SheetNames[0];
   const worksheet = workbook.Sheets[sheetName];
   
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const rows = XLSX.utils.sheet_to_json<any[]>(worksheet, { header: 1 });
+  const rows = XLSX.utils.sheet_to_json<unknown[]>(worksheet, { header: 1 });
   
   const academicYears: AcademicYear[] = [];
   let currentAY: AcademicYear | null = null;
@@ -137,7 +136,7 @@ export const parseScheduleXLSX = (fileData: ArrayBuffer): ScheduleEntry[] => {
   const workbook = XLSX.read(fileData);
   const sheetName = workbook.SheetNames[0];
   const worksheet = workbook.Sheets[sheetName];
-  const rows = XLSX.utils.sheet_to_json<any[]>(worksheet, { header: 1 });
+  const rows = XLSX.utils.sheet_to_json<unknown[]>(worksheet, { header: 1 });
 
   const entries: ScheduleEntry[] = [];
   const dayMap: { [key: string]: string[] } = {

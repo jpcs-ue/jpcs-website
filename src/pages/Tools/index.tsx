@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import ToolsHome from './ToolsHome';
 import GWACalculator from './GWACalculator';
 import TargetGradeCalculator from './TargetGradeCalculator';
@@ -44,6 +44,7 @@ const Tools: React.FC = () => {
             <Route path="assignments" element={<AssignmentTracker />} />
             <Route path="planner" element={<StudySessionPlanner />} />
             <Route path="productivity-hub" element={<ProductivityHub />} />
+            <Route path="*" element={<Navigate to="/404" replace />} />
           </Routes>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Play, Pause, RotateCcw, Coffee, BookOpen, Trash2, Activity, Settings2, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { Play, Pause, RotateCcw, Coffee, BookOpen, Trash2, Activity, Settings2, CheckCircle2 } from 'lucide-react';
 import ScrollReveal from '../../components/ui/ScrollReveal';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import ToolHeader from '../../components/ui/ToolHeader';
@@ -20,6 +20,17 @@ interface StudySession {
   actualStartTime?: string | null;
   completed: boolean;
 }
+
+interface FocusSessionRecord {
+  timestamp: string;
+  date: string;
+  subject: string | null;
+  duration: number;
+  source: 'manual' | 'planned';
+  note?: string;
+}
+
+type TimerTrackMode = 'quick' | 'guided';
 
 const PomodoroGuide = () => (
   <div className="space-y-6">
@@ -53,8 +64,12 @@ const PomodoroTimer: React.FC = () => {
   const [mode, setMode] = useState<'focus' | 'shortBreak' | 'longBreak'>('focus');
   const [sessionsCompleted, setSessionsCompleted] = useLocalStorage<number>('jpcs-ue-pomodoro-sessions', 0);
   const [showSettings, setShowSettings] = useState(false);
+  const [trackMode, setTrackMode] = useLocalStorage<TimerTrackMode>('jpcs-ue-pomodoro-track-mode', 'quick');
+  const [dailyGoalMinutes, setDailyGoalMinutes] = useLocalStorage<number>('jpcs-ue-pomodoro-daily-goal', 120);
+  const [sessionNote, setSessionNote] = useState('');
   const [activeSubject, setActiveSubject] = useState<string | null>(null);
   const [studyPlan, setStudyPlan] = useLocalStorage<StudySession[]>('jpcs-ue-study-sessions', []);
+  const [focusHistory, setFocusHistory] = useLocalStorage<FocusSessionRecord[]>('jpcs-ue-pomodoro-history', []);
   const [currentPlanIndex, setCurrentPlanIndex] = useState<number>(-1);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [lastCompletedSubject, setLastCompletedSubject] = useState<string | null>(null);
@@ -79,6 +94,20 @@ const PomodoroTimer: React.FC = () => {
     }
   }, [mode, getDuration]);
 
+  const logFocusSession = useCallback((duration: number, source: FocusSessionRecord['source'], subject: string | null, note?: string) => {
+    const now = new Date();
+    const record: FocusSessionRecord = {
+      timestamp: now.toISOString(),
+      date: now.toISOString().slice(0, 10),
+      subject,
+      duration,
+      source,
+      note: note?.trim() || undefined
+    };
+
+    setFocusHistory(prev => [...prev, record]);
+  }, [setFocusHistory]);
+
   const advancePlan = useCallback(() => {
     const nextIndex = currentPlanIndex + 1;
     if (nextIndex < studyPlan.length) {
@@ -90,21 +119,26 @@ const PomodoroTimer: React.FC = () => {
       setSeconds(0);
       setIsActive(true);
     } else {
+      setTrackMode('quick');
       setCurrentPlanIndex(-1);
       setStudyPlan([]);
       localStorage.removeItem('jpcs-ue-study-sessions');
     }
-  }, [currentPlanIndex, studyPlan, setStudyPlan, getDuration]);
+  }, [currentPlanIndex, studyPlan, setStudyPlan, setTrackMode]);
 
   const handleFeedback = useCallback((finished: boolean) => {
     setShowFeedbackModal(false);
     const updatedPlan = [...studyPlan];
     
     if (finished) {
+      const completedDuration = updatedPlan[currentPlanIndex]?.duration || settings.focus;
       if (updatedPlan[currentPlanIndex]) {
         updatedPlan[currentPlanIndex].completed = true;
       }
       setStudyPlan(updatedPlan);
+      setSessionsCompleted(prev => prev + 1);
+      logFocusSession(completedDuration, 'planned', lastCompletedSubject, sessionNote);
+      setSessionNote('');
       window.dispatchEvent(new CustomEvent('jpcs-ue-session-complete', { 
         detail: { subject: lastCompletedSubject } 
       }));
@@ -134,7 +168,7 @@ const PomodoroTimer: React.FC = () => {
       setSeconds(0);
       setIsActive(true);
     }
-  }, [studyPlan, setStudyPlan, currentPlanIndex, lastCompletedSubject, advancePlan]);
+  }, [studyPlan, setStudyPlan, currentPlanIndex, lastCompletedSubject, advancePlan, logFocusSession, setSessionsCompleted, settings.focus, sessionNote]);
 
   const completeSession = useCallback(() => {
     setIsActive(false);
@@ -161,6 +195,8 @@ const PomodoroTimer: React.FC = () => {
       const newSessionsCount = (sessionsCompleted || 0) + 1;
       setSessionsCompleted(newSessionsCount);
       nextMode = newSessionsCount % 4 === 0 ? 'longBreak' : 'shortBreak';
+      logFocusSession(settings.focus, 'manual', activeSubject, sessionNote);
+      setSessionNote('');
     } else {
       nextMode = 'focus';
     }
@@ -172,7 +208,7 @@ const PomodoroTimer: React.FC = () => {
     if ('Notification' in window && Notification.permission === 'granted') {
       new Notification(nextMode.includes('Break') ? 'Time for a break!' : 'Back to work!');
     }
-  }, [mode, sessionsCompleted, setSessionsCompleted, activeSubject, getDuration, currentPlanIndex, studyPlan, advancePlan]);
+  }, [mode, sessionsCompleted, setSessionsCompleted, activeSubject, getDuration, currentPlanIndex, studyPlan, advancePlan, logFocusSession, settings.focus, sessionNote]);
 
   const skipPhase = () => {
     if (mode === 'focus' && isActive && !window.confirm('End this focus session early?')) {
@@ -226,6 +262,11 @@ const PomodoroTimer: React.FC = () => {
     };
   }, [isActive, completeSession]);
 
+  const clearProductivityStats = () => {
+    setSessionsCompleted(0);
+    setFocusHistory([]);
+  };
+
   const switchMode = (newMode: typeof mode) => {
     if (!isActive) {
       setMode(newMode);
@@ -240,8 +281,13 @@ const PomodoroTimer: React.FC = () => {
     }
 
     // Listen for events from other tools
-    const handleStartSession = (e: any) => {
-      const { subject, focusTime } = e.detail;
+    const handleStartSession = (e: Event) => {
+      const customEvent = e as CustomEvent<{ subject?: string; focusTime?: number }>;
+      const { subject, focusTime } = customEvent.detail || {};
+      if (!subject) {
+        return;
+      }
+      setTrackMode('quick');
       setActiveSubject(subject);
       setMode('focus');
       setMinutes(focusTime || settings.focus);
@@ -251,28 +297,74 @@ const PomodoroTimer: React.FC = () => {
 
     window.addEventListener('jpcs-ue-pomodoro-start', handleStartSession);
 
-    // Initial check for active plan
-    const savedPlan = localStorage.getItem('jpcs-ue-study-sessions');
-    if (savedPlan) {
-      const parsed = JSON.parse(savedPlan);
-      if (parsed.length > 0 && currentPlanIndex === -1) {
-        setStudyPlan(parsed);
-        setCurrentPlanIndex(0);
-        const first = parsed[0];
-        setMode(first.type === 'study' ? 'focus' : 'shortBreak');
-        setActiveSubject(first.subject || null);
-        setMinutes(first.duration);
-        setSeconds(0);
-      }
+    return () => window.removeEventListener('jpcs-ue-pomodoro-start', handleStartSession);
+  }, [settings.focus, setTrackMode]);
+
+  useEffect(() => {
+    if (trackMode !== 'guided' || currentPlanIndex !== -1 || studyPlan.length === 0) {
+      return;
     }
 
-    return () => window.removeEventListener('jpcs-ue-pomodoro-start', handleStartSession);
-  }, [settings.focus, currentPlanIndex, setStudyPlan]);
+    const nextIndex = studyPlan.findIndex(session => !session.completed);
+    const targetIndex = nextIndex === -1 ? 0 : nextIndex;
+    const targetSession = studyPlan[targetIndex];
+
+    const timeoutId = window.setTimeout(() => {
+      setCurrentPlanIndex(targetIndex);
+      setMode(targetSession.type === 'study' ? 'focus' : 'shortBreak');
+      setActiveSubject(targetSession.subject || null);
+      setMinutes(targetSession.duration);
+      setSeconds(0);
+    }, 0);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [trackMode, currentPlanIndex, studyPlan]);
+
+  const handleTrackModeSwitch = (nextMode: TimerTrackMode) => {
+    if (isActive) {
+      return;
+    }
+
+    if (nextMode === 'quick') {
+      setTrackMode('quick');
+      setCurrentPlanIndex(-1);
+      setActiveSubject(null);
+      setSessionNote('');
+      setMode('focus');
+      setMinutes(settings.focus);
+      setSeconds(0);
+      return;
+    }
+
+    const savedPlan = localStorage.getItem('jpcs-ue-study-sessions');
+    const parsedPlan = savedPlan ? (JSON.parse(savedPlan) as StudySession[]) : [];
+
+    if (parsedPlan.length === 0) {
+      window.dispatchEvent(new CustomEvent('jpcs-ue-hub-switch', { detail: { tab: 'planner' } }));
+      return;
+    }
+
+    setStudyPlan(parsedPlan);
+    setTrackMode('guided');
+    setCurrentPlanIndex(-1);
+  };
 
 
   const totalSeconds = getDuration(mode) * 60;
   const remainingSeconds = minutes * 60 + seconds;
   const progress = ((totalSeconds - remainingSeconds) / totalSeconds) * 100;
+
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const sevenDaysAgo = new Date();
+  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+  const todayEntries = focusHistory.filter(entry => entry.date === todayKey);
+  const weekEntries = focusHistory.filter(entry => new Date(entry.timestamp) >= sevenDaysAgo);
+  const todayMinutes = todayEntries.reduce((total, entry) => total + entry.duration, 0);
+  const weekMinutes = weekEntries.reduce((total, entry) => total + entry.duration, 0);
+  const plannedSessionsThisWeek = weekEntries.filter(entry => entry.source === 'planned').length;
+  const goalProgress = dailyGoalMinutes > 0 ? Math.min(100, Math.round((todayMinutes / dailyGoalMinutes) * 100)) : 0;
 
   return (
     <div className="max-w-6xl mx-auto pb-20 px-4 relative">
@@ -286,32 +378,9 @@ const PomodoroTimer: React.FC = () => {
         ]}
         dataActions={[
           { label: 'Reset Timer', icon: RotateCcw, onClick: resetTimer },
-          { label: 'Clear Stats', icon: Trash2, onClick: () => setSessionsCompleted(0), className: 'hover:text-red-500 hover:bg-red-500/10' }
+          { label: 'Clear Stats', icon: Trash2, onClick: clearProductivityStats, className: 'hover:text-red-500 hover:bg-red-500/10' }
         ]}
       />
-
-      {/* Hard Lock Overlay */}
-      {studyPlan.length === 0 && (
-        <div className="absolute inset-0 z-50 bg-[var(--background)]/80 backdrop-blur-sm flex items-center justify-center p-8">
-          <div className="max-w-md w-full bg-[var(--surface)] border border-[var(--border)] p-12 text-center space-y-8 shadow-2xl">
-            <div className="w-24 h-24 bg-[var(--primary)]/10 text-[var(--primary)] rounded-full flex items-center justify-center mx-auto">
-              <BookOpen size={48} />
-            </div>
-            <div className="space-y-3">
-              <h3 className="font-heading text-2xl uppercase tracking-widest font-bold">Plan Required</h3>
-              <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
-                The Focus Timer is now strictly integrated with the workflow. You must generate a study plan in Step 2 before you can start focusing.
-              </p>
-            </div>
-            <button 
-              onClick={() => window.dispatchEvent(new CustomEvent('jpcs-ue-hub-switch', { detail: { tab: 'planner' } }))}
-              className="w-full py-4 bg-[var(--primary)] text-white font-heading text-xs uppercase tracking-[0.2em] hover:opacity-90 transition-all flex items-center justify-center gap-3"
-            >
-              Go to Step 2: Plan Session <ChevronRight size={16} />
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Feedback Modal */}
       {showFeedbackModal && (
@@ -347,6 +416,50 @@ const PomodoroTimer: React.FC = () => {
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
+          <ScrollReveal animation="fade-up">
+            <div className="border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)]">Timer Mode</p>
+                  <p className="text-xs text-[var(--foreground-muted)] mt-1">
+                    {trackMode === 'quick' ? 'Quick Focus runs standalone Pomodoro cycles.' : 'Guided Plan follows your generated session sequence.'}
+                  </p>
+                </div>
+                <div className="inline-flex border border-[var(--border)] overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => handleTrackModeSwitch('quick')}
+                    className={`px-4 py-2 text-[10px] font-heading uppercase tracking-widest transition-colors ${trackMode === 'quick' ? 'bg-[var(--primary)] text-white' : 'bg-[var(--background)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'}`}
+                  >
+                    Quick Focus
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleTrackModeSwitch('guided')}
+                    className={`px-4 py-2 text-[10px] font-heading uppercase tracking-widest transition-colors ${trackMode === 'guided' ? 'bg-[var(--primary)] text-white' : 'bg-[var(--background)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'}`}
+                  >
+                    Guided Plan
+                  </button>
+                </div>
+              </div>
+
+              {mode === 'focus' && (
+                <div className="mt-4 border-t border-[var(--border)] pt-4">
+                  <label className="font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)]">
+                    Session Note (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={sessionNote}
+                    onChange={(event) => setSessionNote(event.target.value)}
+                    placeholder="What are you trying to finish this block?"
+                    className="mt-2 w-full border border-[var(--border)] bg-[var(--background)] p-3 text-xs text-[var(--foreground)] outline-none transition-colors focus:border-[var(--primary)]"
+                  />
+                </div>
+              )}
+            </div>
+          </ScrollReveal>
+
           <ScrollReveal animation="scale">
             <div
               className={`relative overflow-hidden border-2 p-12 text-center transition-all duration-500 ${mode.includes('Break') ? 'border-[var(--c-yellow-dim)] bg-[var(--c-yellow-dim)]/5' : 'border-[var(--primary)] bg-[var(--primary)]/5'}`}
@@ -476,6 +589,21 @@ const PomodoroTimer: React.FC = () => {
                     );
                   })}
                 </div>
+
+                <div className="border-t border-[var(--border)] pt-6">
+                  <label className="font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)]">
+                    Daily Goal (Minutes)
+                  </label>
+                  <input
+                    type="number"
+                    value={dailyGoalMinutes}
+                    onChange={(event) => {
+                      const nextValue = parseInt(event.target.value, 10) || 0;
+                      setDailyGoalMinutes(Math.max(0, Math.min(720, nextValue)));
+                    }}
+                    className="mt-2 w-full border border-[var(--border)] bg-[var(--background)] p-3 font-logo text-xl text-[var(--foreground)] outline-none transition-colors focus:border-[var(--primary)]"
+                  />
+                </div>
               </div>
             </ScrollReveal>
           )}
@@ -522,6 +650,30 @@ const PomodoroTimer: React.FC = () => {
             <div className="border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
               <p className="mb-2 font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)]">Cycle</p>
               <div className="text-2xl font-logo text-[var(--foreground)]">{Math.floor(sessionsCompleted / 4) + 1}</div>
+            </div>
+            <div className="border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+              <p className="mb-2 font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)]">Today Focus</p>
+              <div className="text-2xl font-logo text-[var(--foreground)]">{todayMinutes}m</div>
+            </div>
+            <div className="border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+              <p className="mb-2 font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)]">7-Day Focus</p>
+              <div className="text-2xl font-logo text-[var(--foreground)]">{weekMinutes}m</div>
+            </div>
+            <div className="col-span-2 border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+              <p className="mb-2 font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)]">Planned Sessions This Week</p>
+              <div className="text-2xl font-logo text-[var(--foreground)]">{plannedSessionsThisWeek}</div>
+            </div>
+            <div className="col-span-2 border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="mb-2 flex items-center justify-between">
+                <p className="font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)]">Daily Goal Progress</p>
+                <p className="font-logo text-xl text-[var(--foreground)]">{goalProgress}%</p>
+              </div>
+              <div className="h-2 w-full overflow-hidden bg-[var(--background)]">
+                <div className="h-full bg-[var(--primary)] transition-all duration-500" style={{ width: `${goalProgress}%` }} />
+              </div>
+              <p className="mt-3 text-[10px] text-[var(--foreground-muted)] uppercase tracking-widest">
+                {todayMinutes}m focused today / {dailyGoalMinutes}m target
+              </p>
             </div>
           </div>
         </div>

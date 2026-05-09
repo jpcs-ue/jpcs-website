@@ -435,7 +435,7 @@ const GWACalculator: React.FC = () => {
                     <p className="font-heading text-[10px] uppercase tracking-widest text-[var(--foreground-muted)] mb-1">
                       {viewMode === 'honors' ? 'Current Standing' : 'Scholarship Summary'}
                     </p>
-                    <div className={`font-title text-base ${stats.result !== 'None' ? (viewMode === 'honors' ? 'text-[var(--c-orange)]' : 'text-[var(--primary)]') : 'text-[var(--foreground-muted)]'}`}>
+                    <div className={`font-title font-bold text-base ${stats.result !== 'None' ? (viewMode === 'honors' ? 'text-[var(--c-orange)]' : 'text-[var(--primary)]') : 'text-[var(--foreground-muted)]'}`}>
                       {stats.result}
                     </div>
                   </div>

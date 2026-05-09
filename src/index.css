@@ -146,7 +146,7 @@
   }
 
   h2 {
-    @apply font-title uppercase tracking-widest leading-tight text-3xl md:text-5xl;
+    @apply font-title font-bold uppercase tracking-widest leading-tight text-3xl md:text-5xl;
   }
 
   h3 {

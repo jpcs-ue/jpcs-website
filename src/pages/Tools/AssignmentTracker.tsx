@@ -30,6 +30,11 @@ const AssignmentTracker: React.FC = () => {
   const [sessionCompletePrompt, setSessionCompletePrompt] = useState<{ subject: string; title: string; id: string } | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
 
+  const persistAssignments = (nextAssignments: Assignment[]) => {
+    setAssignments(nextAssignments);
+    window.dispatchEvent(new CustomEvent('jpcs-ue-assignments-updated'));
+  };
+
   const addAssignment = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -49,18 +54,18 @@ const AssignmentTracker: React.FC = () => {
       completed: false
     };
 
-    setAssignments([...assignments, newAssignment]);
+    persistAssignments([...assignments, newAssignment]);
     setIsAdding(false);
     setFormData({ subject: '', title: '', dueDate: '', priority: 'medium' });
     setErrors([]);
   };
 
   const deleteAssignment = (id: string) => {
-    setAssignments(assignments.filter(a => a.id !== id));
+    persistAssignments(assignments.filter(a => a.id !== id));
   };
 
   const toggleAssignment = (id: string) => {
-    setAssignments(assignments.map(a => a.id === id ? { ...a, completed: !a.completed } : a));
+    persistAssignments(assignments.map(a => a.id === id ? { ...a, completed: !a.completed } : a));
   };
 
   const sortedAssignments = [...assignments].sort((a, b) => {
@@ -113,7 +118,7 @@ const AssignmentTracker: React.FC = () => {
     };
     window.addEventListener('jpcs-ue-assignments-updated', handleUpdate);
     return () => window.removeEventListener('jpcs-ue-assignments-updated', handleUpdate);
-  }, []);
+  }, [setAssignments]);
 
   React.useEffect(() => {
     const handleSessionComplete = (e: Event) => {

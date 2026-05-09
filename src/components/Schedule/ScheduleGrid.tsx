@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Trash2, Clock } from 'lucide-react';
 import { type ScheduleEntry } from '../../utils/fileParsers';
 import { THEMES } from './constants';
-import { getContrastColor } from '../../utils/colors';
+import { getReadableTextColor, getSupportingTextColor } from '../../utils/colors';
 
 interface ScheduleGridProps {
   entries: ScheduleEntry[];
@@ -18,6 +18,16 @@ interface ScheduleGridProps {
   onDeleteEntry?: (id: string) => void;
   onEditEntry?: (id: string) => void;
   gridRef?: React.RefObject<HTMLDivElement>;
+  compactMode?: boolean;
+  exportLayout?: {
+    dayColumnMinWidth: number;
+    timeColumnWidth: number;
+    headerFontSize: number;
+    timeFontSize: number;
+    subjectFontSize: number;
+    roomFontSize: number;
+    cellHeight: number;
+  };
 }
 
 const ScheduleGrid: React.FC<ScheduleGridProps> = ({ 
@@ -27,7 +37,9 @@ const ScheduleGrid: React.FC<ScheduleGridProps> = ({
   exportMode = false,
   onDeleteEntry,
   onEditEntry,
-  gridRef
+  gridRef,
+  compactMode = false,
+  exportLayout
 }) => {
   const activeTheme = useMemo(() => {
     return THEMES[config.theme as keyof typeof THEMES] || THEMES.default;
@@ -55,6 +67,20 @@ const ScheduleGrid: React.FC<ScheduleGridProps> = ({
     });
   };
 
+  const exportVars = exportMode && exportLayout ? {
+    header: `${exportLayout.headerFontSize}px`,
+    time: `${exportLayout.timeFontSize}px`,
+    subject: `${exportLayout.subjectFontSize}px`,
+    room: `${exportLayout.roomFontSize}px`,
+    cellHeight: `${exportLayout.cellHeight}px`
+  } : {
+    header: exportMode ? '12px' : '9px',
+    time: exportMode ? '11px' : '8px',
+    subject: exportMode ? '11px' : '8px',
+    room: exportMode ? '8px' : '6px',
+    cellHeight: exportMode ? '6rem' : '4rem'
+  };
+
   const gridStyles = {
     '--font-heading': config.font,
     '--font-body': config.font,
@@ -66,13 +92,15 @@ const ScheduleGrid: React.FC<ScheduleGridProps> = ({
     '--c-orange': '#ff8200',
     '--c-red-dark': '#ac131e',
     '--c-orange-fire': '#ff5719',
-    '--font-header': exportMode ? '12px' : '9px',
-    '--font-time': exportMode ? '11px' : '8px',
-    '--font-subject': exportMode ? '11px' : '8px',
-    '--font-room': exportMode ? '8px' : '6px',
-    '--cell-height': exportMode ? '6rem' : '4rem',
+    '--font-header': exportVars.header,
+    '--font-time': exportVars.time,
+    '--font-subject': exportVars.subject,
+    '--font-room': exportVars.room,
+    '--cell-height': exportVars.cellHeight,
+    '--day-col-min-width': `${exportLayout?.dayColumnMinWidth ?? 100}px`,
+    '--time-col-width': `${exportLayout?.timeColumnWidth ?? 64}px`,
     fontFamily: config.font, 
-    width: exportMode ? 'max-content' : 'auto'
+    width: exportMode ? '100%' : 'auto'
   } as React.CSSProperties;
 
   return (
@@ -84,12 +112,12 @@ const ScheduleGrid: React.FC<ScheduleGridProps> = ({
         overflow: exportMode ? 'hidden' : 'auto'
       }}
     >
-      <table className={exportMode ? "border-collapse table-fixed" : "w-full border-collapse table-fixed"} style={exportMode ? { width: 'max-content' } : undefined}>
+      <table className={exportMode ? "border-collapse table-fixed w-full" : "w-full border-collapse table-fixed"}>
         <thead>
           <tr>
-            <th className="p-1 border border-[var(--border)] bg-[var(--background)] w-16"></th>
+            <th className="p-1 border border-[var(--border)] bg-[var(--background)]" style={{ width: 'var(--time-col-width)' }}></th>
             {config.activeDays.map(day => (
-              <th key={day} className="p-1 border border-[var(--border)] bg-[var(--background)] font-heading text-[var(--font-header)] uppercase tracking-widest text-[var(--foreground-muted)] min-w-[100px]">
+              <th key={day} className="p-1 border border-[var(--border)] bg-[var(--background)] font-heading text-[var(--font-header)] uppercase tracking-widest text-[var(--foreground-muted)]" style={{ minWidth: 'var(--day-col-min-width)' }}>
                 {day}
               </th>
             ))}
@@ -118,11 +146,28 @@ const ScheduleGrid: React.FC<ScheduleGridProps> = ({
                         if (!isStart) return null;
 
                         const entryColor = entry.color && entry.color !== 'var(--primary)' ? entry.color : activeTheme.primary;
+                        const primaryTextColor = entry.renderType === 'solid'
+                          ? getReadableTextColor(entryColor, {
+                              minRatio: 4.5,
+                              backgroundBehind: activeTheme.bg,
+                              candidates: [activeTheme.foreground, '#111827', '#ffffff']
+                            })
+                          : activeTheme.foreground;
+
+                        const supportingTextColor = entry.renderType === 'solid'
+                          ? getSupportingTextColor(entryColor, primaryTextColor, {
+                              minRatio: 3,
+                              backgroundBehind: activeTheme.bg,
+                              softenBy: 0.3
+                            })
+                          : 'var(--foreground-muted)';
+
+                        const hideMeta = exportMode && compactMode;
 
                         return (
                           <div 
                             key={entry.id}
-                            className={`flex-1 min-w-0 z-10 p-1 border shadow-sm animate-in zoom-in-95 duration-300 overflow-hidden flex flex-col ${config.theme === 'glass' ? 'backdrop-blur-md' : ''}`}
+                            className={`flex-1 min-w-0 z-10 border shadow-sm animate-in zoom-in-95 duration-300 overflow-hidden flex flex-col ${hideMeta ? 'p-0.5' : 'p-1'} ${config.theme === 'glass' ? 'backdrop-blur-md' : ''}`}
                             style={{ 
                               height: (() => {
                                 const [sH, sM] = entry.startTime.split(':').map(Number);
@@ -135,22 +180,22 @@ const ScheduleGrid: React.FC<ScheduleGridProps> = ({
                               borderColor: entryColor,
                               borderLeftWidth: '3px',
                               borderStyle: 'solid',
-                              color: entry.renderType === 'solid' ? getContrastColor(entryColor) : activeTheme.foreground
+                              color: primaryTextColor
                             }}
                           >
                             <div className="flex justify-between items-start mb-0.5 gap-0.5">
                                <div className="flex flex-col min-w-0 flex-1">
                                  <span 
                                    className="font-heading text-[var(--font-subject)] font-bold leading-none break-words whitespace-normal" 
-                                   style={{ color: entry.renderType === 'solid' ? getContrastColor(entryColor) : entryColor }}
+                                   style={{ color: entry.renderType === 'solid' ? primaryTextColor : entryColor }}
                                    title={entry.subject}
                                  >
                                    {entry.subject}
                                  </span>
-                                 {entry.room && (
+                                 {!hideMeta && entry.room && (
                                    <span 
                                      className="text-[var(--font-room)] font-heading uppercase tracking-tighter mt-0.5 break-words whitespace-normal opacity-90 leading-tight"
-                                     style={{ color: entry.renderType === 'solid' ? (getContrastColor(entryColor) === '#ffffff' ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.6)') : 'var(--foreground-muted)' }}
+                                     style={{ color: supportingTextColor }}
                                    >
                                      {entry.room}
                                    </span>
@@ -171,12 +216,14 @@ const ScheduleGrid: React.FC<ScheduleGridProps> = ({
                                  </div>
                                )}
                             </div>
-                            <div 
-                              className="mt-auto flex items-center gap-0.5 text-[var(--font-room)] font-heading truncate opacity-70"
-                              style={{ color: entry.renderType === 'solid' ? (getContrastColor(entryColor) === '#ffffff' ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.6)') : 'var(--foreground-muted)' }}
-                            >
-                               <Clock size={6} /> {entry.startTime}
-                            </div>
+                            {!hideMeta && (
+                              <div 
+                                className="mt-auto flex items-center gap-0.5 text-[var(--font-room)] font-heading truncate opacity-70"
+                                style={{ color: supportingTextColor }}
+                              >
+                                 <Clock size={6} /> {entry.startTime}
+                              </div>
+                            )}
                           </div>
                         );
                       })}

@@ -1,10 +1,11 @@
-import React, { useState, useRef } from 'react';
+import React, { useMemo, useState, useRef } from 'react';
 import { X, Download, Smartphone, Maximize, Square, Check } from 'lucide-react';
 import { toPng } from 'html-to-image';
 import ScrollReveal from '../ui/ScrollReveal';
 import ScheduleGrid from './ScheduleGrid';
 import { type ScheduleEntry } from '../../utils/fileParsers';
 import { THEMES } from './constants';
+import { buildScheduleExportLayout } from '../../utils/scheduleExportLayout';
 
 interface ScheduleConfig {
   theme: string;
@@ -20,6 +21,8 @@ interface ExportModalProps {
   onClose: () => void;
 }
 
+type ExportQuality = 'fast' | 'balanced' | 'high';
+
 const PRESETS = [
   { id: 'wallpaper', name: 'Phone Wallpaper', icon: Smartphone, width: 1080, height: 1920, description: 'Optimized for mobile lockscreens' },
   { id: 'square', name: 'Social Square', icon: Square, width: 1080, height: 1080, description: 'Perfect for Instagram or Discord' },
@@ -27,41 +30,83 @@ const PRESETS = [
   { id: 'custom', name: 'Custom Resolution', icon: Maximize, width: 1280, height: 720, description: 'Define your own dimensions' },
 ];
 
+const MIN_EXPORT_DIMENSION = 480;
+const MAX_EXPORT_DIMENSION = 4096;
+const QUALITY_OPTIONS: { id: ExportQuality; name: string; hint: string }[] = [
+  { id: 'fast', name: 'Fast', hint: 'Lower file size and quickest render' },
+  { id: 'balanced', name: 'Balanced', hint: 'Recommended quality/speed mix' },
+  { id: 'high', name: 'High', hint: 'Sharper export, slower on large sizes' }
+];
+
+function getPixelRatioForQuality(mode: ExportQuality, megapixels: number): number {
+  const baseRatio = mode === 'fast' ? 1.2 : mode === 'balanced' ? 1.6 : 2;
+
+  if (megapixels >= 8) {
+    return Math.min(baseRatio, mode === 'high' ? 1.45 : mode === 'balanced' ? 1.3 : 1.15);
+  }
+
+  if (megapixels >= 5) {
+    return Math.min(baseRatio, mode === 'high' ? 1.65 : mode === 'balanced' ? 1.5 : 1.2);
+  }
+
+  if (megapixels >= 3) {
+    return Math.min(baseRatio, mode === 'high' ? 1.85 : mode === 'balanced' ? 1.7 : 1.25);
+  }
+
+  return baseRatio;
+}
+
 const ExportModal: React.FC<ExportModalProps> = ({ entries, config, onClose }) => {
   const [selectedPreset, setSelectedPreset] = useState(PRESETS[0]);
   const [customWidth, setCustomWidth] = useState(1280);
   const [customHeight, setCustomHeight] = useState(720);
+  const [autoCompact, setAutoCompact] = useState(true);
+  const [exportQuality, setExportQuality] = useState<ExportQuality>('balanced');
   const [isExporting, setIsExporting] = useState(false);
   const [exportDone, setExportDone] = useState(false);
-  const [scheduleScale, setScheduleScale] = useState(1);
   const [previewScale, setPreviewScale] = useState(1);
   const exportRef = useRef<HTMLDivElement>(null);
-  const exportContentRef = useRef<HTMLDivElement>(null);
-  const measureRef = useRef<HTMLDivElement>(null);
   const previewViewportRef = useRef<HTMLDivElement>(null);
 
-  const currentWidth = selectedPreset.id === 'custom' ? customWidth : selectedPreset.width;
-  const currentHeight = selectedPreset.id === 'custom' ? customHeight : selectedPreset.height;
+  const normalizedCustomWidth = Number.isFinite(customWidth) ? Math.round(customWidth) : 0;
+  const normalizedCustomHeight = Number.isFinite(customHeight) ? Math.round(customHeight) : 0;
+  const isCustomInvalid = selectedPreset.id === 'custom' && (
+    normalizedCustomWidth < MIN_EXPORT_DIMENSION ||
+    normalizedCustomHeight < MIN_EXPORT_DIMENSION ||
+    normalizedCustomWidth > MAX_EXPORT_DIMENSION ||
+    normalizedCustomHeight > MAX_EXPORT_DIMENSION
+  );
+
+  const currentWidth = selectedPreset.id === 'custom' ? normalizedCustomWidth : selectedPreset.width;
+  const currentHeight = selectedPreset.id === 'custom' ? normalizedCustomHeight : selectedPreset.height;
   const isWallpaper = selectedPreset.id === 'wallpaper';
   const activeTheme = THEMES[config.theme as keyof typeof THEMES] || THEMES.default;
-  const framePaddingX = isWallpaper ? 32 : 40;
-  const framePaddingBottom = isWallpaper ? 48 : 40;
+  const outputMegapixels = (currentWidth * currentHeight) / 1000000;
+
+  const exportLayout = useMemo(() => {
+    return buildScheduleExportLayout({
+      width: currentWidth,
+      height: currentHeight,
+      kind: selectedPreset.id as 'wallpaper' | 'square' | 'standard' | 'custom',
+      activeDayCount: config.activeDays.length,
+      startHour: config.startHour,
+      endHour: config.endHour,
+    });
+  }, [
+    currentHeight,
+    currentWidth,
+    selectedPreset.id,
+    config.activeDays.length,
+    config.startHour,
+    config.endHour
+  ]);
+
+  const useCompactExport = autoCompact && (exportLayout.compactRecommended || !exportLayout.canFit);
+  const canExport = !isCustomInvalid && (exportLayout.canFit || (useCompactExport && exportLayout.canFitCompact));
+  const selectedPixelRatio = getPixelRatioForQuality(exportQuality, outputMegapixels);
 
   React.useLayoutEffect(() => {
-    const updateScales = () => {
-      if (exportContentRef.current && measureRef.current) {
-        const availableWidth = exportContentRef.current.clientWidth;
-        const availableHeight = exportContentRef.current.clientHeight;
-        const contentWidth = measureRef.current.scrollWidth;
-        const contentHeight = measureRef.current.scrollHeight;
-
-        if (availableWidth > 0 && availableHeight > 0 && contentWidth > 0 && contentHeight > 0) {
-          const widthScale = availableWidth / contentWidth;
-          const heightScale = availableHeight / contentHeight;
-          setScheduleScale(Math.min(widthScale, heightScale));
-        }
-      }
-
+    const updatePreviewScale = () => {
       if (previewViewportRef.current && currentWidth > 0 && currentHeight > 0) {
         const availableWidth = previewViewportRef.current.clientWidth;
         const availableHeight = previewViewportRef.current.clientHeight;
@@ -72,112 +117,119 @@ const ExportModal: React.FC<ExportModalProps> = ({ entries, config, onClose }) =
       }
     };
 
-    const observer = new ResizeObserver(updateScales);
-
-    if (exportContentRef.current) {
-      observer.observe(exportContentRef.current);
-    }
-
-    if (measureRef.current) {
-      observer.observe(measureRef.current);
-    }
+    const observer = new ResizeObserver(updatePreviewScale);
 
     if (previewViewportRef.current) {
       observer.observe(previewViewportRef.current);
     }
 
-    updateScales();
-    document.fonts?.ready.then(updateScales).catch(() => undefined);
+    updatePreviewScale();
+    document.fonts?.ready.then(updatePreviewScale).catch(() => undefined);
 
     return () => observer.disconnect();
-  }, [currentWidth, currentHeight, entries, config, isWallpaper]);
-
-  const frameStyle: React.CSSProperties = {
-    width: `${currentWidth}px`,
-    height: `${currentHeight}px`,
-    backgroundColor: activeTheme.bg || '#ffffff',
-    display: 'flex',
-    flexDirection: 'column',
-    position: 'relative',
-    overflow: 'hidden'
-  };
-
-  const contentStyle: React.CSSProperties = {
-    flex: 1,
-    paddingLeft: `${framePaddingX}px`,
-    paddingRight: `${framePaddingX}px`,
-    paddingBottom: `${framePaddingBottom}px`,
-    display: 'flex',
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    position: 'relative'
-  };
-
-  const gridScaleStyle: React.CSSProperties = {
-    transform: `scale(${scheduleScale})`,
-    transformOrigin: 'top center',
-    width: 'max-content'
-  };
+  }, [currentWidth, currentHeight]);
 
   const renderFrame = (mode: 'export' | 'preview') => {
     const isExportFrame = mode === 'export';
+    const isStandard = selectedPreset.id === 'standard';
 
     return (
-      <div ref={isExportFrame ? exportRef : undefined} style={frameStyle}>
-        {isWallpaper && (
-          <div className="pt-24 pb-12 px-12 text-center">
-            <div className="text-[var(--primary)] font-heading text-sm tracking-[0.4em] uppercase mb-4 opacity-80">Weekly Schedule</div>
-            <div className="text-[var(--foreground)] font-title text-5xl">My Classes</div>
+      <div 
+        ref={isExportFrame ? exportRef : undefined} 
+        style={{
+          width: `${currentWidth}px`,
+          height: `${currentHeight}px`,
+          backgroundColor: activeTheme.bg || '#ffffff',
+          position: 'relative',
+          overflow: 'hidden',
+          display: 'flex',
+          flexDirection: 'column'
+        }}
+      >
+        {/* Header - consistently styled per mode */}
+        <div
+          className="text-center px-12 shrink-0"
+          style={{
+            height: `${exportLayout.headerHeight}px`,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center'
+          }}
+        >
+          <div className={`text-[var(--primary)] font-heading tracking-[0.4em] uppercase mb-2 opacity-80 ${isWallpaper ? 'text-sm' : 'text-xs'}`}>
+            Weekly Schedule
           </div>
-        )}
-
-        <div ref={isExportFrame ? exportContentRef : undefined} style={contentStyle}>
-          {isExportFrame && (
-            <div className="absolute left-0 top-0 opacity-0 pointer-events-none" aria-hidden="true">
-              <div ref={measureRef} className="w-max">
-                <ScheduleGrid entries={entries} config={config} isReadOnly={true} exportMode={true} />
-              </div>
-            </div>
-          )}
-
-          <div style={gridScaleStyle}>
-            <ScheduleGrid entries={entries} config={config} isReadOnly={true} exportMode={true} />
+          <div className={`text-[var(--foreground)] font-title font-bold ${isWallpaper ? 'text-5xl' : isStandard ? 'text-3xl' : 'text-2xl'}`}>
+            My Classes
           </div>
         </div>
 
-        <div className="py-12 text-center">
-          <div className="font-logo text-sm tracking-[0.5em] text-[var(--foreground-muted)] opacity-40">JPCS - UE MANILA</div>
+        {/* Content Area - True 1:1 mapped area for schedule bounds */}
+        <div 
+          className="relative grow shrink-0 w-full"
+          style={{ height: `${exportLayout.contentHeight}px` }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              width: `${exportLayout.scheduleNaturalWidth}px`,
+              height: `${exportLayout.scheduleNaturalHeight}px`,
+              // Absolute position from true layout config: center within the bounds minus padding constraints
+              left: `${(currentWidth - exportLayout.scheduleRenderWidth) / 2}px`,
+              top: `${(exportLayout.contentHeight - exportLayout.scheduleRenderHeight) / 2}px`,
+              transform: `scale(${exportLayout.scheduleScale})`,
+              transformOrigin: 'top left'
+            }}
+          >
+            <ScheduleGrid
+              entries={entries}
+              config={config}
+              isReadOnly={true}
+              exportMode={true}
+              compactMode={useCompactExport}
+              exportLayout={exportLayout.grid}
+            />
+          </div>
+        </div>
+
+        {/* Footer - consistently styled per mode */}
+        <div
+          className="text-center shrink-0"
+          style={{
+            height: `${exportLayout.footerHeight}px`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}
+        >
+          <div className={`font-logo tracking-[0.5em] text-[var(--foreground-muted)] opacity-40 ${isWallpaper ? 'text-sm' : 'text-xs'}`}>
+            JPCS - UE MANILA
+          </div>
         </div>
       </div>
     );
   };
 
   const handleExport = async () => {
-    if (!exportRef.current) return;
+    if (!exportRef.current || !canExport) return;
     
     setIsExporting(true);
     try {
       await document.fonts?.ready;
-      await new Promise(resolve => setTimeout(resolve, 800));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       
       const dataUrl = await toPng(exportRef.current, {
         quality: 1.0,
-        pixelRatio: 2, 
+        pixelRatio: selectedPixelRatio,
         backgroundColor: activeTheme.bg || '#ffffff',
         width: currentWidth,
         height: currentHeight,
-        style: {
-          transform: 'none',
-          width: `${currentWidth}px`,
-          height: `${currentHeight}px`,
-          margin: '0',
-          padding: '0'
-        }
+        cacheBust: true
       });
       
       const link = document.createElement('a');
-      link.download = `jpcs-schedule-${selectedPreset.id}-${new Date().getTime()}.png`;
+      link.download = `jpcs-schedule-${selectedPreset.id}-${exportQuality}-${new Date().getTime()}.png`;
       link.href = dataUrl;
       link.click();
       
@@ -229,7 +281,9 @@ const ExportModal: React.FC<ExportModalProps> = ({ entries, config, onClose }) =
                   <input 
                     type="number" 
                     value={customWidth} 
-                    onChange={(e) => setCustomWidth(parseInt(e.target.value) || 1280)}
+                    min={MIN_EXPORT_DIMENSION}
+                    max={MAX_EXPORT_DIMENSION}
+                    onChange={(e) => setCustomWidth(parseInt(e.target.value, 10) || 0)}
                     className="w-full bg-[var(--background)] border border-[var(--border)] p-2 text-xs focus:ring-1 focus:ring-[var(--primary)] outline-none rounded-sm"
                   />
                 </div>
@@ -238,23 +292,88 @@ const ExportModal: React.FC<ExportModalProps> = ({ entries, config, onClose }) =
                   <input 
                     type="number" 
                     value={customHeight} 
-                    onChange={(e) => setCustomHeight(parseInt(e.target.value) || 720)}
+                    min={MIN_EXPORT_DIMENSION}
+                    max={MAX_EXPORT_DIMENSION}
+                    onChange={(e) => setCustomHeight(parseInt(e.target.value, 10) || 0)}
                     className="w-full bg-[var(--background)] border border-[var(--border)] p-2 text-xs focus:ring-1 focus:ring-[var(--primary)] outline-none rounded-sm"
                   />
                 </div>
               </div>
             )}
+
+            <label className="flex items-center gap-2 mt-2 text-[10px] font-heading uppercase tracking-widest text-[var(--foreground-muted)] opacity-80">
+              <input
+                type="checkbox"
+                checked={autoCompact}
+                onChange={(e) => setAutoCompact(e.target.checked)}
+                className="accent-[var(--primary)]"
+              />
+              Auto-compact dense exports
+            </label>
+
+            <div className="mt-2 space-y-2">
+              <div className="text-[10px] font-heading uppercase tracking-widest text-[var(--foreground-muted)] opacity-80">
+                Export Quality
+              </div>
+              <div className="grid gap-2">
+                {QUALITY_OPTIONS.map((quality) => (
+                  <button
+                    key={quality.id}
+                    onClick={() => setExportQuality(quality.id)}
+                    type="button"
+                    className={`w-full text-left p-2 border rounded-sm transition-colors ${exportQuality === quality.id ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--border)] hover:border-[var(--foreground-muted)]'}`}
+                  >
+                    <div className="text-[11px] font-heading font-bold text-[var(--foreground)]">{quality.name}</div>
+                    <div className="text-[10px] text-[var(--foreground-muted)] opacity-90">{quality.hint}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-2 text-[10px] leading-relaxed text-[var(--foreground-muted)]">
+              Output: <strong>{currentWidth}x{currentHeight}</strong> ({outputMegapixels.toFixed(2)} MP), pixel ratio <strong>{selectedPixelRatio.toFixed(2)}</strong>
+            </div>
           </div>
 
-           {scheduleScale < 0.4 && (
-             <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 text-[10px] text-red-400 leading-relaxed rounded-sm animate-pulse">
-               <strong>Readability Warning:</strong> The requested resolution is too small to fit the schedule comfortably. Text may be difficult to read.
-             </div>
+          {isCustomInvalid && (
+            <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 text-[10px] text-red-400 leading-relaxed rounded-sm">
+              <strong>Resolution Error:</strong> Custom width and height must be between {MIN_EXPORT_DIMENSION}px and {MAX_EXPORT_DIMENSION}px.
+            </div>
+          )}
+
+          {!isCustomInvalid && !canExport && (
+            <div className="mt-4 p-3 bg-red-500/10 border border-red-500/20 text-[10px] text-red-400 leading-relaxed rounded-sm animate-pulse">
+              <strong>Fit Warning:</strong> This schedule is too dense for the selected size while preserving readability. Increase resolution or reduce active hours.
+            </div>
+          )}
+
+          {!isCustomInvalid && canExport && useCompactExport && (
+            <div className="mt-4 p-3 bg-sky-500/10 border border-sky-500/20 text-[10px] text-sky-300 leading-relaxed rounded-sm">
+              <strong>Compact Mode:</strong> Secondary details are minimized for better readability in dense layouts.
+            </div>
+          )}
+
+          {!isCustomInvalid && canExport && exportLayout.lowReadability && !useCompactExport && (
+            <div className="mt-4 p-3 bg-amber-500/10 border border-amber-500/20 text-[10px] text-amber-400 leading-relaxed rounded-sm">
+              <strong>Readability Warning:</strong> Layout was compressed to fit this resolution. Text remains visible but may appear compact.
+            </div>
+          )}
+
+          {!isCustomInvalid && canExport && exportLayout.compressedRows && !exportLayout.lowReadability && !useCompactExport && (
+            <div className="mt-4 p-3 bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-400 leading-relaxed rounded-sm">
+              <strong>Fit Optimized:</strong> Rows were compressed to preserve readability for this export size.
+            </div>
+          )}
+
+          {outputMegapixels >= 6 && (
+            <div className="mt-4 p-3 bg-amber-500/10 border border-amber-500/20 text-[10px] text-amber-400 leading-relaxed rounded-sm">
+              <strong>Performance Note:</strong> Large exports may take longer. Fast or Balanced mode is recommended for smoother rendering.
+            </div>
           )}
 
           <button 
             onClick={handleExport}
-            disabled={isExporting}
+            disabled={isExporting || !canExport}
             className="w-full btn btn-primary py-4 flex items-center justify-center gap-3 font-heading text-xs uppercase tracking-[0.2em] mt-6 shadow-xl"
           >
             {exportDone ? (
@@ -268,7 +387,7 @@ const ExportModal: React.FC<ExportModalProps> = ({ entries, config, onClose }) =
         </div>
 
         {/* Preview Area */}
-        <div className="flex-1 bg-[#0a0a0a] p-12 overflow-hidden flex items-center justify-center relative">
+        <div className="flex-1 bg-[#0a0a0a] p-8 overflow-hidden flex items-center justify-center relative">
           <div className="absolute top-6 left-8 text-[10px] font-heading text-white/30 uppercase tracking-[0.3em] z-10">
             Export Preview ({currentWidth}x{currentHeight})
           </div>
@@ -277,40 +396,47 @@ const ExportModal: React.FC<ExportModalProps> = ({ entries, config, onClose }) =
             {renderFrame('export')}
           </div>
 
-          {/* Scaled UI Preview */}
+          {/* Scaled UI Preview Container */}
           <div
             ref={previewViewportRef}
-            className="relative flex items-center justify-center p-4 bg-black/40 rounded-lg shadow-inner"
+            className="relative flex items-center justify-center"
             style={{ 
-            height: '90%',
-            width: '90%',
-            maxHeight: '75vh'
-          }}>
+              height: '100%',
+              width: '100%',
+              maxHeight: '90%',
+              maxWidth: '90%'
+            }}
+          >
+            {/* Frame with Phone Border Styling (for wallpaper only) */}
             <div 
-              className="shadow-[0_0_100px_rgba(0,0,0,0.5)] overflow-hidden relative"
+              className={`shadow-[0_0_100px_rgba(0,0,0,0.5)] overflow-hidden relative ${isWallpaper ? 'rounded-[3.5rem] border-[14px] border-[#151515]' : 'rounded-lg'}`}
               style={{ 
                 width: `${currentWidth}px`,
                 height: `${currentHeight}px`,
                 transform: `scale(${previewScale})`,
-                transformOrigin: 'center center'
+                transformOrigin: 'center center',
+                boxShadow: isWallpaper ? 'inset 0 0 20px rgba(0,0,0,0.8), 0 0 40px rgba(0,0,0,0.3)' : 'none'
               }}
             >
-              {renderFrame('preview')}
-            </div>
-
-            {/* Phone Frame Mockup (Preview Only Overlay) */}
-            {isWallpaper && (
-              <div className="absolute inset-0 pointer-events-none border-[14px] border-[#151515] rounded-[3.5rem] shadow-[inset_0_0_20px_rgba(0,0,0,0.8),0_0_40px_rgba(0,0,0,0.3)]" style={{ transform: 'scale(1.02)' }}>
-                {/* Notch */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-7 bg-[#151515] rounded-b-3xl flex items-center justify-center gap-2">
+              {/* Phone Notch (for wallpaper only) */}
+              {isWallpaper && (
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-7 bg-[#151515] rounded-b-3xl flex items-center justify-center gap-2 z-20 pointer-events-none">
                   <div className="w-1.5 h-1.5 rounded-full bg-white/5" />
                   <div className="w-8 h-1 rounded-full bg-white/10" />
                 </div>
-                {/* Buttons Mockup */}
-                <div className="absolute left-[-16px] top-32 w-1 h-12 bg-[#151515] rounded-l-md" />
-                <div className="absolute right-[-16px] top-40 w-1 h-20 bg-[#151515] rounded-r-md" />
-              </div>
-            )}
+              )}
+
+              {/* Phone Buttons (for wallpaper only) */}
+              {isWallpaper && (
+                <>
+                  <div className="absolute left-[-16px] top-32 w-1 h-12 bg-[#151515] rounded-l-md z-20 pointer-events-none" />
+                  <div className="absolute right-[-16px] top-40 w-1 h-20 bg-[#151515] rounded-r-md z-20 pointer-events-none" />
+                </>
+              )}
+
+              {/* Actual Frame Content */}
+              {renderFrame('preview')}
+            </div>
           </div>
         </div>
       </ScrollReveal>
