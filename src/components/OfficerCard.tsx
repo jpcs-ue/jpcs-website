@@ -83,7 +83,7 @@ const OfficerCard: React.FC<OfficerCardProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0, x: '-50%' }}
             exit={{ opacity: 0, scale: 0.95, y: 10, x: '-50%' }}
             transition={{ duration: 0.2 }}
-            className="absolute bottom-full left-1/2 mb-4 w-64 bg-[var(--surface)] border border-[var(--border)] p-6 shadow-2xl z-50 pointer-events-none"
+            className="absolute bottom-full left-1/2 mb-4 w-80 bg-[var(--surface)] border border-[var(--border)] p-6 shadow-2xl z-50 pointer-events-none"
             style={{ backdropFilter: 'blur(8px)' }}
           >
             {/* Popover Arrow */}
@@ -99,12 +99,12 @@ const OfficerCard: React.FC<OfficerCardProps> = ({
                 <p className="text-sm font-body text-[var(--foreground)] line-clamp-1">{hobbies || 'N/A'}</p>
               </div>
               <div className="border-b border-[var(--border)] pb-2">
-                <p className="text-[10px] uppercase tracking-widest text-[var(--c-orange)] font-bold">Future Job</p>
+                <p className="text-[10px] uppercase tracking-widest text-[var(--c-orange)] font-bold">Future</p>
                 <p className="text-sm font-body text-[var(--foreground)]">{futureJob || 'N/A'}</p>
               </div>
               <div>
                 <p className="text-[10px] uppercase tracking-widest text-[var(--c-orange)] font-bold">Motto</p>
-                <p className="text-xs font-body italic text-[var(--foreground-muted)] line-clamp-2">
+                <p className="text-xs font-body italic text-[var(--foreground-muted)] line-clamp-3">
                   "{motto || 'No motto available.'}"
                 </p>
               </div>
