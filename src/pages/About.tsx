@@ -93,7 +93,7 @@ const officers = [
     year: "3rd Year",
     hobbies: "Writing - Photography - Music",
     futureJob: "Front End / Full Stack Developer / Web Archivist",
-    motto: "Engage, inspire, and innovate."
+    motto: "Deterritorialize yourself from the production of endless desires."
   },
   { 
     role: "Head of Software Development", 
