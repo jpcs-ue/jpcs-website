@@ -13,119 +13,135 @@ const officers = [
     year: "Faculty",
     hobbies: "Singing - Dancing - Chatting",
     futureJob: "CIO",
-    motto: "Knowledge is the key to success."
+    motto: "Try and try until the end."
   },
   { 
     role: "President", 
-    name: "John Adrian Cruz",
-    year: "4th Year",
-    hobbies: "Playing musical instruments - Writing songs - Playing games",
-    futureJob: "DevOps Engineer",
-    motto: "Lead with passion, code with purpose."
+    name: "Aldrin Noel Bandoy",
+    year: "3rd Year",
+    hobbies: "Singing - Volleyball - Valo",
+    futureJob: "Cloud Engineer / UI Designer / Game Dev",
+    motto: "Do it scared."
   },
   { 
     role: "VP Internal", 
-    name: "Jamie Noreen Ferrer",
-    year: "4th Year",
-    hobbies: "Cooking - Designing - Sleeping",
-    futureJob: "Designer",
-    motto: "Simplicity is the soul of efficient design."
+    name: "Louiegie Roldan",
+    year: "3rd Year",
+    hobbies: "Gaming - Reading - Sleeping",
+    futureJob: "QA / Game Dev / Cyber Security Analyst / Penetration Tester",
+    motto: "What matters the most is having fun in what you do while having enough sleep."
   },
   { 
     role: "VP External", 
-    name: "Franchesca Mari Morales",
-    year: "4th Year",
-    hobbies: "Reading - Shipping - Watching Cdrama",
-    futureJob: "Business Woman",
-    motto: "Connections build the bridge to innovation."
+    name: "Euwin Johnmiel Leongsun",
+    year: "3rd Year",
+    hobbies: "Coding - Gaming - Movies",
+    futureJob: "CEO / AI & Machine Learning Engineer / Backend Dev",
+    motto: "You never know until you try."
   },
   { 
     role: "Secretary", 
-    name: "John Lawrence Urcia",
-    year: "4th Year",
-    hobbies: "Gaming - Binge Watching - Random Things",
-    futureJob: "Backend Developer",
-    motto: "Structure and clarity enable growth."
+    name: "Amir Jo-Hanz Lopez",
+    year: "3rd Year",
+    hobbies: "Gaming - Graphic Design - Cooking",
+    futureJob: "Gastosera!",
+    motto: "You don't have to be great to start, but you have to start to be great."
   },
   { 
     role: "Treasurer", 
-    name: "Dwyght Dani Dela Cruz",
-    year: "4th Year",
-    hobbies: "Playing the saxophone - Gaming - Researching gadgets and cars",
-    futureJob: "Full Stack Developer",
-    motto: "Numbers tell stories for those who listen."
+    name: "Lixter Niño Dinawanao",
+    year: "3rd Year",
+    hobbies: "Gaming - Music - UI Design",
+    futureJob: "Game Dev / Cyber Security Analyst",
+    motto: "I put the “pro” in procastination."
   },
   { 
     role: "Auditor", 
-    name: "Sean Arnisto",
-    year: "4th Year",
-    hobbies: "Gaming - Listening to Le Sserafim - Playing badminton",
-    futureJob: "Software Developer",
-    motto: "Integrity in every line of code."
+    name: "Sean Kirby Reales",
+    year: "3rd Year",
+    hobbies: "Gaming - Reading - Movies",
+    futureJob: "Full Stack / Game Dev / Cyber Security Analyst",
+    motto: "There's no prize to perfection, only an end to pursuit."
   },
   { 
     role: "Dir. of Memberships", 
-    name: "John Lester Malonzo",
-    year: "4th Year",
-    hobbies: "Running - Playing chess - Travelling",
-    futureJob: "Freelance UX Designer",
-    motto: "Growth begins where comfort ends."
+    name: "Clarissa Mae Mistica",
+    year: "2nd Year",
+    hobbies: "Movies - Music - Doodling",
+    futureJob: "Cyber Security Analyst",
+    motto: "Everything's better in Pink!"
   },
   { 
     role: "Dir. of Special Projects", 
-    name: "Racy Anne Dumable",
+    name: "Maria Alpha Shamira Valenzuela",
     year: "4th Year",
-    hobbies: "Watching animated series & movies - Reading manga and manhwa - Sleeping",
-    futureJob: "Full Stack Developer",
-    motto: "Innovation through collaboration."
+    hobbies: "Movies - Music",
+    futureJob: "Devops Engineer",
+    motto: "We can't choose where we come from, but we can choose where we go from there."
   },
   { 
     role: "Dir. of Public Relations", 
-    name: "Roman Paulo Baet",
-    year: "4th Year",
-    hobbies: "Editing pubmats - Cooking - Eating out",
-    futureJob: "Data Scientist",
-    motto: "Communication is the core of community."
+    name: "Garnette Kyle Valenzuela",
+    year: "3rd Year",
+    hobbies: "Music - Random Sidequests - Motorcycling",
+    futureJob: "Backend Dev",
+    motto: "Be thirsty for adventure."
   },
   { 
     role: "Social Media Manager", 
-    name: "Micko Guinanao",
-    year: "4th Year",
-    hobbies: "Solving Rubik's cube - Gaming - Sleeping",
-    futureJob: "Software Engineer",
+    name: "Mark Andrew Mateo",
+    year: "3rd Year",
+    hobbies: "Writing - Photography - Music",
+    futureJob: "Front End / Full Stack Developer / Web Archivist",
     motto: "Engage, inspire, and innovate."
   },
   { 
-    role: "Dept. Head of Software Development", 
-    name: "John Mark Gatche",
-    year: "4th Year",
-    hobbies: "Painting - Knitting - Watching films",
-    futureJob: "Animator",
-    motto: "Code for a better tomorrow."
+    role: "Head of Software Development", 
+    name: "Laureano Vincent Palanas",
+    year: "3rd Year",
+    hobbies: "Volleyball - GameDev - Playing KB & Bass",
+    futureJob: "Full Stack / Game Dev / UX Design",
+    motto: "I'm not number one in anything at this point in time. But that's not a reason to quit, nor is it an excuse."
+  },
+  { 
+    role: "Head of Competitive Programming", 
+    name: "John Gabrielle Valencerina",
+    year: "3rd Year",
+    hobbies: "Eating - Sleeping - Osu",
+    futureJob: "Full Stack Dev",
+    motto: "Whatever you do, keep moving."
   },
   { 
     role: "4th Year Representative", 
-    name: "Fil Edward Buitizon",
+    name: "Shanice Anne Tabuyo",
     year: "4th Year",
-    hobbies: "Gaming - Doomscrolling - Vibe coding",
-    futureJob: "Senior Developer",
-    motto: "Sharing knowledge multiplies it."
+    hobbies: "Pokemon Go - Beyblades - Reading",
+    futureJob: "Pokemon Trainer na napilitang maging Network Engineer",
+    motto: "Bloom where you are planted."
+  },
+  { 
+    role: "3rd Year Representative", 
+    name: "Gilme Sheen Mamauag",
+    year: "3rd Year",
+    hobbies: "Singing - Playing instruments - Volunteering",
+    futureJob: "To become a successful woman in tech na may time pa rin for da world",
+    motto: "Dream like Icarus, but learn from the fall."
   },
   { 
     role: "2nd Year Representative", 
-    name: "Noel Bandoy",
+    name: "Rhei Christoffe San Juan",
     year: "2nd Year",
-    hobbies: "Gaming - Reading - Tech News",
-    futureJob: "Software Engineer",
-    motto: "Innovation knows no bounds."
+    hobbies: "Sleeping - Eating - Watching",
+    futureJob: "Hindi natin hawak ang panahon.",
+    motto: "Never expect."
   },
   { 
     role: "1st Year Representative", 
-    name: "Chelysse Ann Quimat",
+    name: "Alexa Jhoanne Brosoto",
     year: "1st Year",
-    hobbies: "Music - Art - Design",
-    futureJob: "UI/UX Designer",
-    motto: "Designing the future, one pixel at a time."
+    hobbies: "Drawing - Cafe Hunting - Reading",
+    futureJob: "Wala, gusto ko lang yumaman at mag-travel",
+    motto: "Even if you look down on me, you can't judge me."
   },
 ];
 
@@ -296,7 +312,7 @@ const About: React.FC = () => {
               <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border)]" />
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto px-4">
               {officers.filter(o => o.role.startsWith("Dir.")).map((officer, i) => (
                 <ScrollReveal key={officer.role} delay={i * 0.1} animation="fade-up">
                   <OfficerCard
@@ -338,7 +354,7 @@ const About: React.FC = () => {
               <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border)]" />
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-8xl mx-auto px-4">
               {officers.filter(o => o.role.includes("Representative")).map((officer, i) => (
                 <ScrollReveal key={officer.role} delay={i * 0.1} animation="fade-up">
                   <OfficerCard
