@@ -30,6 +30,8 @@ const socials = [
   },
 ];
 
+const email = "jpcs.uemanila@gmail.com";
+
 const Contacts: React.FC = () => {
   return (
     <div className="flex flex-col w-full">
@@ -83,7 +85,7 @@ const Contacts: React.FC = () => {
                         <div>
                             <h3 className="text-[var(--foreground)] mb-1 text-sm font-bold">EMAIL</h3>
                             <p className="font-body text-[var(--foreground-muted)]">
-                                jpcs.uemanila@ue.edu.ph
+			    	{email}
                             </p>
                         </div>
                       </div>
