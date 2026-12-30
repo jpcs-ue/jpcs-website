@@ -51,28 +51,28 @@ const Home: React.FC = () => {
   const featuredOfficers = [
     { 
       role: "President", 
-      name: "John Adrian Cruz",
-      year: "4th Year",
-      hobbies: "Playing musical instruments - Writing songs - Playing games",
-      futureJob: "DevOps Engineer",
-      motto: "Lead with passion, code with purpose."
+      name: "Aldrin Noel Bandoy",
+      year: "3rd Year",
+      hobbies: "Singing - Volleyball - Valo",
+      futureJob: "Cloud Engineer / UI Designer / Game Dev",
+      motto: "Do it scared."
     },
     { 
       role: "VP Internal", 
-      name: "Jamie Noreen Ferrer",
-      year: "4th Year",
-      hobbies: "Cooking - Designing - Sleeping",
-      futureJob: "Designer",
-      motto: "Simplicity is the soul of efficient design."
+      name: "Louiegie Roldan",
+      year: "3rd Year",
+      hobbies: "Gaming - Reading - Sleeping",
+      futureJob: "QA / Game Dev / Cyber Security Analyst / Penetration Tester",
+      motto: "What matters the most is having fun in what you do while having enough sleep."
     },
     { 
       role: "VP External", 
-      name: "Franchesca Mari Morales",
-      year: "4th Year",
-      hobbies: "Reading - Shipping - Watching Cdrama",
-      futureJob: "Business Woman",
-      motto: "Connections build the bridge to innovation."
-    },
+      name: "Euwin Johnmiel Leongsun",
+      year: "3rd Year",
+      hobbies: "Coding - Gaming - Movies",
+      futureJob: "CEO / AI & Machine Learning Engineer / Backend Dev",
+      motto: "You never know until you try."
+    }
   ];
 
   return (
