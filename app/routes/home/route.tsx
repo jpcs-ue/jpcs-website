@@ -1,13 +1,34 @@
-import type { Route } from "./+types/route";
-import { Welcome } from "./_component/welcome";
+import { EventList } from "~/components/event-list";
+import { Section } from "~/components/section";
+import { events, home } from "~/data/content";
+import { getEvents } from "~/data/events";
 
-export function meta({}: Route.MetaArgs) {
+import type { Route } from "./+types/route";
+import { Activities } from "./_component/activities";
+import { Hero } from "./_component/hero";
+
+export function meta() {
   return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
+    { title: home.meta.title },
+    { name: "description", content: home.meta.description },
   ];
 }
 
-export default function Home() {
-  return <Welcome />;
+export function loader() {
+  return { events: getEvents().upcoming.slice(0, 2) };
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
+  return (
+    <>
+      <Hero />
+      <Activities />
+      <Section title={home.upcomingEventsTitle}>
+        <EventList
+          events={loaderData.events}
+          emptyMessage={events.upcomingEmpty}
+        />
+      </Section>
+    </>
+  );
 }

@@ -8,6 +8,11 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { ErrorPage } from "./components/error-page";
+import { Footer } from "./components/footer";
+import { NotFoundPage } from "./components/not-found-page";
+import { Topbar } from "./components/topbar";
+import { navigation } from "./data/content";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
@@ -28,12 +33,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
         <Meta />
         <Links />
       </head>
-      <body>
-        {children}
+      <body className="flex min-h-dvh flex-col pb-(--bottom-bar) md:pb-0">
+        <a
+          href="#main"
+          className="sr-only z-20 rounded-md bg-brand px-4 py-2 text-on-brand focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          {navigation.skipLink}
+        </a>
+        <Topbar />
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+        <Footer />
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -46,30 +64,16 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
-  let stack: string | undefined;
-
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
-    details =
-      error.status === 404
-        ? "The requested page could not be found."
-        : error.statusText || details;
-  } else if (import.meta.env.DEV && error && error instanceof Error) {
-    details = error.message;
-    stack = error.stack;
+    return error.status === 404 ? (
+      <NotFoundPage />
+    ) : (
+      <ErrorPage status={error.status} />
+    );
   }
 
-  return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
-          <code>{stack}</code>
-        </pre>
-      )}
-    </main>
-  );
+  const stack =
+    import.meta.env.DEV && error instanceof Error ? error.stack : undefined;
+
+  return <ErrorPage stack={stack} />;
 }
