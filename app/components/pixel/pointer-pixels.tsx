@@ -8,7 +8,7 @@ import {
   fitCanvas,
   noise,
   squareSize,
-} from "~/components/pixel/dither";
+} from "./dither";
 
 const RADIUS = CELL_SIZE * 6;
 /** Seconds until the pixels left behind the pointer are gone. */

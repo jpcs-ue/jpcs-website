@@ -26,6 +26,14 @@ export type Value = {
   description: string;
 };
 
+export type Social = {
+  /** The pixel drawing in social-lines.ts. */
+  icon: "facebook" | "instagram" | "linkedin";
+  name: string;
+  handle: string;
+  url: string;
+};
+
 export const site = {
   // TODO: add the address without a trailing slash, like "https://example.com".
   // Link previews on social media need it to show public/og-image.png.
@@ -36,13 +44,39 @@ export const site = {
   campusFull: "University of the East - Manila",
   description:
     "Empowering the next generation of tech leaders through innovation, collaboration, and excellence.",
-  // TODO: replace with the chapter's real contact details.
-  email: "hello@example.com",
-  location: "Campus address to be added",
+  email: "jpcs.uemanila@gmail.com",
+  address: ["University of the East", "2219 C.M. Recto Ave", "Sampaloc, Manila"],
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=University+of+the+East+Manila+2219+C.M.+Recto+Ave",
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=University+of+the+East+Manila+2219+C.M.+Recto+Ave&z=17&output=embed",
+  socials: [
+    {
+      icon: "facebook",
+      name: "Facebook",
+      handle: "@jpcs.uemanila",
+      url: "https://facebook.com/jpcs.uemanila",
+    },
+    {
+      icon: "instagram",
+      name: "Instagram",
+      handle: "@jpcs.uemanila",
+      url: "https://instagram.com/jpcs.uemanila",
+    },
+    {
+      icon: "linkedin",
+      name: "LinkedIn",
+      handle: "jpcs-uemanila",
+      url: "https://linkedin.com/company/jpcs-uemanila",
+    },
+  ] satisfies Social[],
 };
 
 export const navigation = {
   skipLink: "Skip to main content",
+  label: "Main",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
   home: { to: "/", label: "Home" },
   about: { to: "/about", label: "About" },
   events: { to: "/events", label: "Events" },
@@ -59,6 +93,8 @@ export const footer = {
     link: { to: "/contact", label: "Join the community" },
   },
   linksTitle: "Explore",
+  contactTitle: "Contact",
+  socialsLabel: "Social channels",
 };
 
 export const home = {
@@ -150,16 +186,43 @@ export const about = {
     description: `About the ${site.fullName}.`,
   },
   title: "About us",
-  description: site.description,
-  // TODO: replace with the chapter's own mission and history.
+  description:
+    "Learn about our history, mission, and the team driving JPCS UE Manila forward.",
+  story: {
+    title: "Our chapter's story",
+    // Drawn in pixels. Screen readers hear the label with the year.
+    yearLabel: "Established",
+    year: "2025",
+    paragraphs: [
+      "The Junior Philippine Computer Society - UE Manila Chapter was officially established in 2025 with a vision to revitalize ICT student engagement within the University of the East Manila.",
+      "Recognizing the need for a dedicated platform for technology enthusiasts, a group of passionate student leaders came together to form this chapter. Our goal is to bridge the gap between classroom theory and real-world application, providing a space where students can innovate, collaborate, and grow as future IT professionals.",
+    ],
+  },
+  vision: {
+    title: "Our vision",
+    paragraphs: [
+      "Our vision is to build a vibrant community of aspiring technologists at UE Manila, fostering a culture of excellence, creativity, and ethical practice in computer science. By empowering our members to use technology for positive societal impact, we hope to be recognized as a driving force in shaping the future of innovation.",
+    ],
+  },
   mission: {
     title: "Our mission",
-    text: "We help students grow in computing by learning together, sharing what we know and working on real projects.",
+    paragraphs: [
+      "The Junior Philippine Computer Society at UE Manila is dedicated to instilling a passion for computer science in young minds by providing an inclusive environment for learning, innovation, and professional development.",
+      "Through engaging activities and educational initiatives, we hope to provide our members with the skills and knowledge they need to become competent technologists and responsible citizens.",
+    ],
   },
-  join: {
-    title: "Join us",
-    text: "You don't need experience to take part. Send us a message and we'll tell you how to join.",
-    link: { to: "/contact", label: "Contact us" },
+  structure: {
+    titleLines: ["Organizational", "structure"],
+    description:
+      "Meet the dedicated leaders and innovators driving the JPCS UE Manila Chapter for the 2025-2026 Academic Year.",
+    // On the cards that show when hovering an officer.
+    labels: {
+      yearLevel: "Year level",
+      hobbies: "Hobbies",
+      future: "Future",
+      motto: "Motto",
+    },
+    // The people are in officers.ts.
   },
 };
 
@@ -205,16 +268,7 @@ export const officers = {
   },
   title: "Officers",
   description: "The students who run the organization.",
-  boardTitle: "Executive board",
-  // TODO: replace with the chapter's real officers.
-  items: [
-    { role: "President", name: "To be announced" },
-    { role: "Vice President", name: "To be announced" },
-    { role: "Secretary", name: "To be announced" },
-    { role: "Treasurer", name: "To be announced" },
-    { role: "Auditor", name: "To be announced" },
-    { role: "Public Relations Officer", name: "To be announced" },
-  ],
+  // The people are in officers.ts.
 };
 
 export const contact = {
@@ -223,10 +277,31 @@ export const contact = {
     description: `Contact the ${site.fullName}.`,
   },
   title: "Contact us",
-  description: "Ask about membership, events or working with us.",
-  detailsTitle: "Where to reach us",
-  emailLabel: "Email",
-  locationLabel: "Location",
+  description:
+    "Connect with the Junior Philippine Computer Society UE Manila Chapter.",
+  // The address, email and social channels are in `site`, at the top.
+  details: {
+    title: "Get in touch",
+    addressLabel: "Address",
+    addressAction: "Open in Google Maps",
+    emailLabel: "Email",
+    emailAction: "Send us an email",
+    mapLabel: "Map of the University of the East Manila",
+    // Behind the map, for when it can't load.
+    mapFallback: "The map shows here. If it doesn't load, open the address above.",
+  },
+  channels: {
+    title: "Social channels",
+  },
+  updates: {
+    title: "Latest updates",
+    description: "Stay in the loop with our activities on Facebook.",
+    pageUrl: "https://www.facebook.com/jpcs.uemanila",
+    feedLabel: "Latest Facebook posts",
+    // Behind the feed, for when it can't load.
+    fallback: "The posts from Facebook show here. If they don't load, open our page below.",
+    linkLabel: "Visit our page",
+  },
 };
 
 export const notFound = {

@@ -10,16 +10,10 @@
   position: sticky;
   top: 0;
   display: flex;
-  height: calc(100svh - var(--nav-bar));
+  height: 100svh;
   align-items: center;
   /* Hides the lines at the sides, but lets the light shine out below. */
   overflow: clip visible;
-}
-
-@media (width >= 48rem) {
-  .chapter-pinned {
-    top: var(--nav-bar);
-  }
 }
 
 .chapter-heading {
@@ -73,10 +67,6 @@
 
   .chapter-line {
     transform: none !important;
-  }
-
-  .chapter-word {
-    opacity: 1 !important;
   }
 }
 

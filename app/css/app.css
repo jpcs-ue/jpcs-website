@@ -47,17 +47,8 @@
 @layer base {
   :root {
     color-scheme: only light;
-    /* Height of the navigation bar with its border. On mobile it sits at the
-       bottom, so it also covers the safe area. */
-    --nav-bar: calc(4rem + 1px + env(safe-area-inset-bottom));
     /* Height of the dithered waves between sections. */
     --wave-height: clamp(10rem, 36svh, 20rem);
-  }
-
-  @media (width >= 48rem) {
-    :root {
-      --nav-bar: calc(4rem + 1px);
-    }
   }
 
   /*

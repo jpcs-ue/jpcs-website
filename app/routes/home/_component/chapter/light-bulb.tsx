@@ -1,8 +1,7 @@
 import type { MotionValue } from "motion/react";
 
 import { noise } from "~/components/pixel/dither";
-
-import { createDrawing, PixelDrawing } from "../shared/pixel-drawing";
+import { createDrawing, PixelDrawing } from "~/components/pixel/pixel-drawing";
 
 const LINES = [
   "....######....",

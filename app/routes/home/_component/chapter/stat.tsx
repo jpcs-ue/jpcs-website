@@ -6,11 +6,10 @@ import {
 } from "motion/react";
 import { useEffect, useRef } from "react";
 
+import { createDrawing, PixelDrawing } from "~/components/pixel/pixel-drawing";
 import { usePixelLight } from "~/components/pixel/pixel-light";
 import { PixelLightCanvas } from "~/components/pixel/pixel-light-canvas";
 import type { Stat as StatContent } from "~/data/content";
-
-import { createDrawing, PixelDrawing } from "../shared/pixel-drawing";
 
 const COUNT_SECONDS = 1.4;
 

@@ -1,6 +1,7 @@
 import { PageHeader } from "~/components/layout/page-header";
 import { Section } from "~/components/layout/section";
 import { officers } from "~/data/content";
+import { officerGroups } from "~/data/officers";
 
 import { OfficerList } from "./_component/officer-list";
 
@@ -18,9 +19,11 @@ export default function Officers() {
         title={officers.title}
         description={officers.description}
       />
-      <Section title={officers.boardTitle}>
-        <OfficerList />
-      </Section>
+      {officerGroups.map(({ title, rows }) => (
+        <Section key={title} title={title}>
+          <OfficerList officers={rows.flat()} />
+        </Section>
+      ))}
     </>
   );
 }

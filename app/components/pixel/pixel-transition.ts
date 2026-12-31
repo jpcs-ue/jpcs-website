@@ -1,6 +1,6 @@
 import { noise, squarePath } from "./dither";
 
-/** Size of the squares that the content breaks into. */
+/** Usual size of the squares that the content breaks into. */
 const PIXEL_SIZE = 4;
 /** Part of the change that a square spends as a colored pixel, from 0 to 1. */
 const PIXEL_TIME = 0.3;
@@ -20,9 +20,10 @@ export function pixelPaths(
   height: number,
   progress: number,
   seed: number,
+  pixelSize = PIXEL_SIZE,
 ) {
-  const columns = Math.ceil(width / PIXEL_SIZE);
-  const rows = Math.ceil(height / PIXEL_SIZE);
+  const columns = Math.ceil(width / pixelSize);
+  const rows = Math.ceil(height / pixelSize);
   let before = "";
   let after = "";
   let pixels = "";
@@ -32,9 +33,9 @@ export function pixelPaths(
       const order = (column / columns) * 0.6 + noise(column, row, seed) * 0.4;
       const start = order * (1 - PIXEL_TIME);
       const square = squarePath(
-        column * PIXEL_SIZE,
-        row * PIXEL_SIZE,
-        PIXEL_SIZE,
+        column * pixelSize,
+        row * pixelSize,
+        pixelSize,
       );
 
       if (progress < start) before += square;

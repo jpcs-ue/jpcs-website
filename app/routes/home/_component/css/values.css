@@ -28,16 +28,10 @@
   position: sticky;
   top: 0;
   display: flex;
-  height: calc(100svh - var(--nav-bar));
+  height: 100svh;
   align-items: center;
   justify-content: center;
   overflow: clip visible;
-}
-
-@media (width >= 48rem) {
-  .values-stage {
-    top: var(--nav-bar);
-  }
 }
 
 /* The line that the cards follow, behind everything else on the stage. */

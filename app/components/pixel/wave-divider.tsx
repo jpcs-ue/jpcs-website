@@ -8,7 +8,8 @@ import { startDitherLoop } from "./dither-loop";
 const palettes = {
   red: [ditherColors.light, ditherColors.medium, ditherColors.dark],
   orange: ["#ffe14d", ditherColors.light, ditherColors.medium],
-  // Ends in the background of the footer's community section.
+  // Ends in the background of the footer's community section, and of the story
+  // on the about page.
   maroon: [ditherColors.medium, ditherColors.dark, "#2a0b09"],
 };
 

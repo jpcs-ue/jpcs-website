@@ -1,8 +1,11 @@
-import { ButtonLink } from "~/components/ui/button-link";
-import { PageHeader } from "~/components/layout/page-header";
-import { Reveal } from "~/components/ui/reveal";
-import { Section } from "~/components/layout/section";
+import { PageOpening } from "~/components/layout/page-opening";
+import { GridPattern } from "~/components/pixel/grid-pattern";
+import { WaveDivider } from "~/components/pixel/wave-divider";
 import { about } from "~/data/content";
+
+import { Goals } from "./_component/goals";
+import { Story } from "./_component/story";
+import { Structure } from "./_component/structure";
 
 export function meta() {
   return [
@@ -13,19 +16,13 @@ export function meta() {
 
 export default function About() {
   return (
-    <>
-      <PageHeader title={about.title} description={about.description} />
-      <Section title={about.mission.title}>
-        <Reveal>
-          <p className="max-w-prose">{about.mission.text}</p>
-        </Reveal>
-      </Section>
-      <Section title={about.join.title}>
-        <Reveal>
-          <p className="mb-6 max-w-prose">{about.join.text}</p>
-          <ButtonLink to={about.join.link.to}>{about.join.link.label}</ButtonLink>
-        </Reveal>
-      </Section>
-    </>
+    <GridPattern>
+      <PageOpening title={about.title} description={about.description} />
+      <Story />
+      <WaveDivider shape="drip" color="maroon" />
+      <Goals />
+      <WaveDivider shape="rise" />
+      <Structure />
+    </GridPattern>
   );
 }

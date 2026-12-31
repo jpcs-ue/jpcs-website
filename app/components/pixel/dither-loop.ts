@@ -1,4 +1,4 @@
-import { fitCanvas } from "./dither";
+import { fitCanvas, fitPixelCanvas } from "./dither";
 
 // The waves move slowly, so more frames would not look smoother.
 const FRAMES_PER_SECOND = 15;
@@ -10,6 +10,10 @@ export type Painter = (seconds: number) => void;
  * Keeps a canvas moving while it is on screen, and returns a function that
  * stops it. `createPainter` runs again when the canvas or one of the `watched`
  * elements changes size. With reduced motion the picture stands still.
+ *
+ * With `pixelSize`, each canvas pixel is one square of that size on screen, and
+ * the canvas covers its parent. That is much faster for pictures without
+ * smaller details.
  */
 export function startDitherLoop(
   canvas: HTMLCanvasElement,
@@ -19,9 +23,11 @@ export function startDitherLoop(
     height: number,
   ) => Painter,
   watched: HTMLElement[] = [],
+  pixelSize?: number,
 ) {
   const context = canvas.getContext("2d");
-  if (!context) return;
+  const area = pixelSize ? canvas.parentElement : canvas;
+  if (!context || !area) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let paint: Painter | undefined;
@@ -51,8 +57,13 @@ export function startDitherLoop(
   };
 
   const resizeObserver = new ResizeObserver(() => {
-    fitCanvas(canvas, context);
-    paint = createPainter(context, canvas.clientWidth, canvas.clientHeight);
+    if (pixelSize) {
+      fitPixelCanvas(canvas, area.clientWidth, area.clientHeight, pixelSize);
+      paint = createPainter(context, canvas.width, canvas.height);
+    } else {
+      fitCanvas(canvas, context);
+      paint = createPainter(context, canvas.clientWidth, canvas.clientHeight);
+    }
     paintNow();
   });
   const visibilityObserver = new IntersectionObserver(([entry]) => {
@@ -60,7 +71,7 @@ export function startDitherLoop(
     startOrStop();
   });
 
-  resizeObserver.observe(canvas);
+  resizeObserver.observe(area);
   for (const element of watched) resizeObserver.observe(element);
   visibilityObserver.observe(canvas);
   reducedMotion.addEventListener("change", startOrStop);

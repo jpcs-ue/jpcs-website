@@ -1,8 +1,8 @@
 import { type MotionValue, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
-import { noise } from "~/components/pixel/dither";
-import { prefersReducedMotion } from "~/components/pixel/pixel-light";
+import { noise } from "./dither";
+import { prefersReducedMotion } from "./pixel-light";
 
 /** Pixels this close to the pointer move out of its way, in drawing pixels. */
 const PUSH_RADIUS = 5;

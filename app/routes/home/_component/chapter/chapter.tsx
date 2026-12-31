@@ -1,11 +1,7 @@
-import {
-  motion,
-  type MotionValue,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
+import { LitText } from "~/components/ui/lit-text";
 import { Reveal } from "~/components/ui/reveal";
 import { home } from "~/data/content";
 
@@ -15,7 +11,6 @@ import { LightBulb } from "./light-bulb";
 import { Stat } from "./stat";
 
 const { chapter } = home;
-const words = chapter.description.split(" ");
 
 /** Introduces the chapter in three steps that follow the scroll position. */
 export function Chapter() {
@@ -29,7 +24,9 @@ export function Chapter() {
       <Heading />
       {/* Positioned, so the text stays above the light of the bulb. */}
       <div className="relative mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6 md:pb-40 lg:px-8">
-        <Description />
+        <LitText className="text-2xl leading-snug font-medium text-pretty sm:text-3xl md:text-4xl lg:text-5xl lg:leading-tight">
+          {chapter.description}
+        </LitText>
         <ul className="mt-16 grid gap-4 sm:grid-cols-2 sm:gap-6 md:mt-28">
           {chapter.stats.map((stat, index) => (
             <li key={stat.label}>
@@ -83,48 +80,5 @@ function Heading() {
         </header>
       </div>
     </div>
-  );
-}
-
-/** Lights up word by word on its way up the screen. */
-function Description() {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.8", "end 0.5"],
-  });
-
-  return (
-    <p
-      ref={ref}
-      className="text-2xl leading-snug font-medium text-pretty sm:text-3xl md:text-4xl lg:text-5xl lg:leading-tight"
-    >
-      {words.map((word, index) => (
-        <Word key={index} index={index} progress={scrollYProgress}>
-          {word}
-        </Word>
-      ))}
-    </p>
-  );
-}
-
-type WordProps = {
-  children: string;
-  index: number;
-  progress: MotionValue<number>;
-};
-
-function Word({ children, index, progress }: WordProps) {
-  // Each word starts a little before the previous one is done.
-  const start = index / (words.length + 3);
-  const end = (index + 4) / (words.length + 3);
-  const opacity = useTransform(progress, [start, end], [0.25, 1]);
-
-  return (
-    <>
-      <motion.span style={{ opacity }} className="chapter-word">
-        {children}
-      </motion.span>{" "}
-    </>
   );
 }

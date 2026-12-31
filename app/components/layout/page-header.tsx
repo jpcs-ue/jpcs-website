@@ -7,7 +7,7 @@ type PageHeaderProps = {
 
 export function PageHeader({ title, description }: PageHeaderProps) {
   return (
-    <header className="mx-auto w-full max-w-6xl px-4 pt-10 pb-4 sm:px-6 md:pt-16 lg:px-8">
+    <header className="mx-auto w-full max-w-6xl px-4 pt-10 pb-4 sm:px-6 md:pt-36 lg:px-8">
       <Reveal>
         <h1 className="text-3xl font-bold text-balance md:text-5xl">
           {title}

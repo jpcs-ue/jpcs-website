@@ -1,10 +1,10 @@
 import { Reveal } from "~/components/ui/reveal";
-import { officers } from "~/data/content";
+import type { Officer } from "~/data/officers";
 
-export function OfficerList() {
+export function OfficerList({ officers }: { officers: Officer[] }) {
   return (
     <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {officers.items.map(({ role, name }, index) => (
+      {officers.map(({ role, name }, index) => (
         <Reveal
           key={role}
           delay={Math.min(index, 5) * 0.08}

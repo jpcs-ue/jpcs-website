@@ -1,13 +1,13 @@
 import { motionValue, useReducedMotion, useScroll } from "motion/react";
 import { useEffect, useRef } from "react";
 
+import { createDrawing, PixelDrawing } from "~/components/pixel/pixel-drawing";
 import { usePixelLight } from "~/components/pixel/pixel-light";
 import { PixelLightCanvas } from "~/components/pixel/pixel-light-canvas";
 import { PixelShadow } from "~/components/pixel/pixel-shadow";
 import { home, type Value } from "~/data/content";
 
 import { createOrbitPath } from "./orbit-path";
-import { createDrawing, PixelDrawing } from "../shared/pixel-drawing";
 import "../css/values.css";
 
 const { values } = home;

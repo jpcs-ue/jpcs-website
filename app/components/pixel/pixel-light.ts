@@ -1,4 +1,4 @@
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useEffectEvent, useRef, type PointerEvent } from "react";
 
 import { fitPixelCanvas, lightColor, noise } from "./dither";
 
@@ -12,25 +12,53 @@ type PixelLightOptions = {
   pixelSize: number;
   /** How far the light reaches from the pointer, in pixels on screen. */
   radius: number;
+  /**
+   * Lights only a rim this wide, in pixels on screen. For cards with
+   * `pixel-corners`, whose stepped edge it follows.
+   */
+  rim?: number;
 };
 
 /**
  * A dithered light that follows the pointer, for a canvas that fills its
  * parent. Each canvas pixel is one square.
  */
-export function usePixelLight({ colors, pixelSize, radius }: PixelLightOptions) {
+export function usePixelLight({
+  colors,
+  pixelSize,
+  radius,
+  rim,
+}: PixelLightOptions) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const light = useRef({ x: 0, y: 0, targetX: 0, targetY: 0, power: 0, isOn: false });
   const frame = useRef(0);
   const lastTime = useRef(0);
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  // Keeps a light that stands still in shape while its parent changes size.
+  const repaint = useEffectEvent(() => {
+    if (light.current.power > 0) start();
+  });
+
+  useEffect(() => {
+    const parent = canvasRef.current?.parentElement;
+    if (!parent) return;
+
+    const resizeObserver = new ResizeObserver(() => repaint());
+    resizeObserver.observe(parent);
+    return () => {
+      cancelAnimationFrame(frame.current);
+      resizeObserver.disconnect();
+    };
+  }, []);
 
   function paint(time: number) {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
-    if (!canvas || !context) return;
+    const parent = canvas?.parentElement;
+    if (!canvas || !context || !parent) return;
 
+    const size = { width: parent.clientWidth, height: parent.clientHeight };
+    fitPixelCanvas(canvas, size.width, size.height, pixelSize);
     const { x, y, targetX, targetY, power, isOn } = light.current;
     const seconds = Math.min((time - lastTime.current) / 1000, 0.1);
     lastTime.current = time;
@@ -48,6 +76,17 @@ export function usePixelLight({ colors, pixelSize, radius }: PixelLightOptions) 
 
     for (let row = 0; row < canvas.height; row++) {
       for (let column = 0; column < canvas.width; column++) {
+        if (
+          rim !== undefined &&
+          !isOnRim(
+            (column + 0.5) * pixelSize,
+            (row + 0.5) * pixelSize,
+            size,
+            rim,
+          )
+        ) {
+          continue;
+        }
         const toLightX = light.current.x - (column + 0.5) * pixelSize;
         const toLightY = light.current.y - (row + 0.5) * pixelSize;
         const distance = Math.hypot(toLightX, toLightY);
@@ -86,16 +125,13 @@ export function usePixelLight({ colors, pixelSize, radius }: PixelLightOptions) 
 
   /** Without a pointer position, the light goes to the center. */
   function turnOn(pointer?: { clientX: number; clientY: number }) {
-    const canvas = canvasRef.current;
-    const parent = canvas?.parentElement;
-    if (!canvas || !parent) return;
+    const parent = canvasRef.current?.parentElement;
+    if (!parent) return;
 
     const { clientWidth: width, clientHeight: height } = parent;
     const box = parent.getBoundingClientRect();
     const x = pointer ? pointer.clientX - box.left - parent.clientLeft : width / 2;
     const y = pointer ? pointer.clientY - box.top - parent.clientTop : height / 2;
-
-    fitPixelCanvas(canvas, width, height, pixelSize);
 
     // A light that was off starts at the pointer instead of gliding there.
     if (light.current.power === 0) Object.assign(light.current, { x, y });
@@ -112,6 +148,22 @@ export function usePixelLight({ colors, pixelSize, radius }: PixelLightOptions) 
       start();
     },
   };
+}
+
+type Size = { width: number; height: number };
+
+/** Whether a point is close to the edge of a card with `pixel-corners`. */
+function isOnRim(x: number, y: number, { width, height }: Size, rim: number) {
+  // From the nearest sides, because all corners are the same.
+  const fromSide = Math.min(x, width - x);
+  const fromEnd = Math.min(y, height - y);
+  return (
+    fromSide < rim ||
+    fromEnd < rim ||
+    // The two steps of 8 pixels that are cut out of each corner.
+    (fromSide < 8 + rim && fromEnd < 16 + rim) ||
+    (fromSide < 16 + rim && fromEnd < 8 + rim)
+  );
 }
 
 export function prefersReducedMotion() {

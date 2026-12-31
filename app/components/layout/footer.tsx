@@ -3,8 +3,11 @@ import { NavLink, useLocation } from "react-router";
 import { Bracket } from "~/components/pixel/bracket";
 import { DitherWave } from "~/components/pixel/dither-wave";
 import { PixelButton } from "~/components/pixel/pixel-button";
+import { PixelIcon } from "~/components/pixel/pixel-icon";
 import { PixelShadow } from "~/components/pixel/pixel-shadow";
+import { socialLines } from "~/components/pixel/social-lines";
 import { WaveDivider } from "~/components/pixel/wave-divider";
+import { HighlightText } from "~/components/ui/highlight-text";
 import { footer, navigation, site } from "~/data/content";
 
 import "../css/pixel-corners.css";
@@ -77,8 +80,8 @@ function Card() {
     <div className="relative mx-auto max-w-[100rem]">
       <PixelShadow />
       <div className="pixel-corners relative bg-white p-6 sm:p-10 lg:p-16">
-        <div className="flex flex-col gap-x-12 gap-y-10 sm:flex-row sm:justify-between">
-          <div>
+        <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:gap-x-20">
+          <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-4">
               <img
                 src="/logo.svg"
@@ -95,8 +98,9 @@ function Card() {
               </div>
             </div>
             <p className="mt-4 max-w-sm text-muted">{site.description}</p>
+            <Socials />
           </div>
-          <nav aria-labelledby="footer-links-heading" className="shrink-0">
+          <nav aria-labelledby="footer-links-heading">
             <h2
               id="footer-links-heading"
               className="text-4xl leading-none text-brand md:text-5xl"
@@ -111,15 +115,63 @@ function Card() {
               ))}
             </ul>
           </nav>
+          <Contact />
         </div>
         <div className="mt-12 flex flex-col gap-8 md:mt-16 md:flex-row md:items-end md:justify-between">
-          <p className="text-muted">
+          {/* Phones have the menu button in this corner. */}
+          <p className="pr-14 text-muted md:pr-0">
             <small className="text-sm">&copy; {currentYear()} {site.fullName}</small>
           </p>
           <Wordmark />
         </div>
       </div>
     </div>
+  );
+}
+
+function Socials() {
+  return (
+    <ul aria-label={footer.socialsLabel} className="mt-6 flex gap-4">
+      {site.socials.map(({ icon, name, url }) => (
+        <li key={url} className="relative">
+          <PixelShadow />
+          <a
+            href={url}
+            aria-label={name}
+            className="pixel-corners relative grid size-14 place-items-center bg-brand text-white -outline-offset-8 outline-white transition-[translate] duration-150 ease-[steps(2)] hover:-translate-1 hover:bg-[#f05a28] focus-visible:bg-[#f05a28] active:translate-1 motion-reduce:transition-none"
+          >
+            <PixelIcon lines={socialLines[icon]} pixelSize={2} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Contact() {
+  return (
+    <section aria-labelledby="footer-contact-heading">
+      <h2
+        id="footer-contact-heading"
+        className="text-4xl leading-none text-brand md:text-5xl"
+      >
+        {footer.contactTitle}
+      </h2>
+      <address className="mt-4 text-muted not-italic">
+        <a
+          href={site.mapUrl}
+          className="group flex min-h-12 w-fit items-center py-2"
+        >
+          <HighlightText lines={site.address} />
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          className="group flex min-h-12 w-fit items-center wrap-anywhere"
+        >
+          <HighlightText lines={[site.email]} />
+        </a>
+      </address>
+    </section>
   );
 }
 

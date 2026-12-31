@@ -34,15 +34,9 @@
 .campaigns-stage {
   position: sticky;
   top: 0;
-  height: calc(100svh - var(--nav-bar));
+  height: 100svh;
   /* The grid of images is taller than the stage. */
   overflow: clip visible;
-}
-
-@media (width >= 48rem) {
-  .campaigns-stage {
-    top: var(--nav-bar);
-  }
 }
 
 .campaigns-image,

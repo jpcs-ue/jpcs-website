@@ -12,6 +12,7 @@ import type { Route } from "./+types/root";
 import { ErrorPage } from "./components/status/error-page";
 import { Footer } from "./components/layout/footer";
 import { NotFoundPage } from "./components/status/not-found-page";
+import { SmoothScroll } from "./components/layout/smooth-scroll";
 import { SplashProvider } from "./components/layout/splash";
 import { Topbar } from "./components/layout/topbar";
 import { navigation, site } from "./data/content";
@@ -70,7 +71,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <style>{`[data-animated] { opacity: 1 !important; transform: none !important; } .splash { display: none; }`}</style>
         </noscript>
       </head>
-      <body className="flex min-h-dvh flex-col pb-(--nav-bar) md:pb-0">
+      <body className="flex min-h-dvh flex-col">
         <SplashProvider>
           {/* Loaded here, not in the head, so it can't hold up the intro. */}
           <link rel="stylesheet" href={googleFonts} />
@@ -88,6 +89,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </main>
           <Footer />
         </SplashProvider>
+        <SmoothScroll />
         <ScrollRestoration />
         <Scripts />
       </body>

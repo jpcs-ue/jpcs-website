@@ -38,10 +38,9 @@ export function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
-    // Fills the screen together with the navigation bar.
     <section
       ref={sectionRef}
-      className="relative flex min-h-[calc(100svh-var(--nav-bar))] items-center"
+      className="relative flex min-h-svh items-center"
     >
       <CircuitPixels />
       <DitherWave />
@@ -53,7 +52,7 @@ export function Hero() {
           variants={container}
           initial="hidden"
           animate={isContentVisible ? "visible" : "hidden"}
-          className="flex w-full flex-col items-stretch px-4 py-[min(2.5rem,6svh)] text-center sm:px-6 lg:px-8"
+          className="flex w-full flex-col items-stretch px-4 py-[min(2.5rem,6svh)] text-center sm:px-6 md:py-24 lg:px-8"
         >
           <motion.hgroup data-animated variants={item}>
             <HeroTitle />
