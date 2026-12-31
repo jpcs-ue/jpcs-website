@@ -1,13 +1,18 @@
+import { Reveal } from "~/components/reveal";
 import { officers } from "~/data/content";
 
 export function OfficerList() {
   return (
     <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {officers.items.map(({ role, name }) => (
-        <div key={role} className="rounded-md border border-line p-5">
-          <dt className="text-muted">{role}</dt>
+      {officers.items.map(({ role, name }, index) => (
+        <Reveal
+          key={role}
+          delay={Math.min(index, 5) * 0.08}
+          className="rounded-md border border-line p-5"
+        >
+          <dt className="font-mono text-lg text-muted">{role}</dt>
           <dd className="mt-1 text-lg font-semibold">{name}</dd>
-        </div>
+        </Reveal>
       ))}
     </dl>
   );

@@ -1,0 +1,122 @@
+/*
+ * The intro runs on CSS alone so it starts before any script has loaded.
+ * splash.tsx decides when it ends by changing data-phase.
+ */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  /* If scripts never load, stop covering the page. */
+  animation: splash-give-up 0s 12s forwards;
+}
+
+.splash-logo {
+  width: min(80vmin, 20rem);
+}
+
+.splash-line {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: splash-draw var(--duration) var(--delay) ease-in-out forwards;
+}
+
+.splash-pixel {
+  opacity: 0;
+  animation: splash-pixel 0.55s var(--delay) ease-out;
+}
+
+/* Starts just after the drawing ends, so fast pages never show it. */
+.splash-ring {
+  opacity: 0;
+  animation: splash-appear 0.3s 1.9s forwards;
+}
+
+.splash-ring-arc {
+  transform-origin: 256px 256px;
+  animation: splash-spin 1s linear infinite;
+}
+
+.splash[data-phase="shrinking"] .splash-logo,
+.splash[data-phase="fading"] .splash-logo {
+  animation: splash-shrink 0.4s ease-in forwards;
+}
+
+.splash:not([data-phase="drawing"]) .splash-ring {
+  animation-play-state: paused;
+}
+
+.splash[data-phase="fading"] {
+  pointer-events: none;
+  animation: splash-fade 0.4s ease-out forwards;
+}
+
+@keyframes splash-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splash-pixel {
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-appear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes splash-shrink {
+  to {
+    transform: scale(0.15);
+  }
+}
+
+@keyframes splash-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes splash-give-up {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Show the finished logo, then only fade. */
+@media (prefers-reduced-motion: reduce) {
+  .splash-line {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .splash-pixel {
+    animation: none;
+  }
+
+  .splash-ring {
+    animation-delay: 0.5s;
+  }
+
+  .splash-ring-arc {
+    animation-duration: 3s;
+  }
+
+  @keyframes splash-shrink {
+    to {
+      transform: none;
+    }
+  }
+}

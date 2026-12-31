@@ -12,6 +12,9 @@ export type Event = {
 };
 
 export const site = {
+  // TODO: add the address without a trailing slash, like "https://example.com".
+  // Link previews on social media need it to show public/og-image.png.
+  url: "",
   name: "JPCS",
   fullName: "Junior Philippine Computer Society",
   description:

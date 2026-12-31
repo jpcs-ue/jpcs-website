@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke-width="28">
+  <title>JPCS logo</title>
+  <defs>
+    <linearGradient id="frame" gradientUnits="userSpaceOnUse" x1="64" x2="448"><stop stop-color="#be1e2d"/><stop offset="1" stop-color="#990a0d"/></linearGradient>
+    <linearGradient id="tree" gradientUnits="userSpaceOnUse" x1="102" x2="413"><stop stop-color="#f05a28"/><stop offset="1" stop-color="#faae40"/></linearGradient>
+    <linearGradient id="top" gradientUnits="userSpaceOnUse" x1="0" x2="156"><stop stop-color="#f05a28"/><stop offset="1" stop-color="#faae40"/></linearGradient>
+    <linearGradient id="bottom" gradientUnits="userSpaceOnUse" x1="356" x2="512"><stop stop-color="#f05a28"/><stop offset="1" stop-color="#faae40"/></linearGradient>
+  </defs>
+  <g stroke="url(#tree)">
+    <path d="M192 318C146 313 115.5 289 115.5 248.5C115.5 210 146 180.8 187 180.8C199 181 204 180 210 167C222 142 247 127 277 127C320 127 355 160 357 200C357.5 210 363 214 372 219C389 229 399 245 399 264C399 294 378 315.5 349 315.5C343 315.5 338 314 334 312"/>
+    <g stroke-width="26">
+      <path d="M233 434V405C233 393 229 388 219 388C203 388 195.5 382 195.5 365V313"/>
+      <path d="M263 434V244"/>
+      <path d="M263 408C263 394 265 388 272 381L308 343"/>
+      <circle cx="195.5" cy="291" r="23"/>
+      <circle cx="261" cy="222" r="23"/>
+      <circle cx="318" cy="325.5" r="20"/>
+    </g>
+  </g>
+  <g stroke="url(#frame)">
+    <path d="M142 78H411A23 23 0 0 1 434 101V370"/>
+    <path d="M78 142V411A23 23 0 0 0 101 434H370"/>
+  </g>
+  <rect x="14" y="14" width="128" height="128" rx="8" stroke="url(#top)"/>
+  <rect x="370" y="370" width="128" height="128" rx="8" stroke="url(#bottom)"/>
+</svg>

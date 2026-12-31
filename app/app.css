@@ -1,37 +1,74 @@
 @import "tailwindcss";
 
+/*
+ * Each font has a single weight. Declaring the full range stops browsers from
+ * drawing a fake bold on top of it.
+ */
+@font-face {
+  font-family: "Cutcircuit";
+  src:
+    url("/Cutcircuit-Regular.otf") format("opentype"),
+    url("/Cutcircuit-Regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bitkada";
+  src:
+    url("/Bitkada-Regular.otf") format("opentype"),
+    url("/Bitkada-Regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @theme {
+  /* Titles, subtitles and small labels, then body text. */
+  --font-title: "Cutcircuit", "Tektur", "Impact", sans-serif;
+  --font-mono: "Bitkada", "Pixelify Sans", "Consolas", sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  /* Site palette. Dark values are overridden below. */
+  /*
+   * Site palette: white and grays, with red (brand) for actions and orange
+   * (accent) for highlights. Dark values are overridden below.
+   */
   --color-surface: #ffffff;
-  --color-raised: #f3f5fa;
-  --color-line: #d5dae6;
-  --color-ink: #131a2b;
-  --color-muted: #505a70;
-  --color-brand: #1f3fbf;
-  --color-brand-hover: #17309a;
+  --color-raised: #f4f4f5;
+  --color-line: #d4d4d8;
+  --color-ink: #18181b;
+  --color-muted: #52525b;
+  --color-brand: #be1e2d;
+  --color-brand-hover: #990a0d;
   --color-on-brand: #ffffff;
+  --color-accent: #c2410c;
 }
 
 @layer base {
   :root {
     color-scheme: light dark;
-    /* Height of the mobile bottom bar, including its border and the safe area. */
-    --bottom-bar: calc(4rem + 1px + env(safe-area-inset-bottom));
+    /* Height of the navigation bar with its border. On mobile it sits at the
+       bottom, so it also covers the safe area. */
+    --nav-bar: calc(4rem + 1px + env(safe-area-inset-bottom));
+  }
+
+  @media (width >= 48rem) {
+    :root {
+      --nav-bar: calc(4rem + 1px);
+    }
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --color-surface: #0e1320;
-      --color-raised: #171e2f;
-      --color-line: #2c3650;
-      --color-ink: #edf0f8;
-      --color-muted: #a7b1c8;
-      --color-brand: #9db2ff;
-      --color-brand-hover: #bccaff;
-      --color-on-brand: #0e1320;
+      --color-surface: #18181b;
+      --color-raised: #232327;
+      --color-line: #3f3f46;
+      --color-ink: #f4f4f5;
+      --color-muted: #b0b0b8;
+      --color-brand: #ff7468;
+      --color-brand-hover: #ff958b;
+      --color-on-brand: #18181b;
+      --color-accent: #faae40;
     }
   }
 
@@ -39,7 +76,13 @@
     @apply bg-surface text-ink;
   }
 
+  h1,
+  h2,
+  h3 {
+    @apply font-title;
+  }
+
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 }

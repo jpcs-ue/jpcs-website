@@ -1,5 +1,6 @@
 import { ButtonLink } from "~/components/button-link";
 import { PageHeader } from "~/components/page-header";
+import { Reveal } from "~/components/reveal";
 import { Section } from "~/components/section";
 import { about } from "~/data/content";
 
@@ -15,11 +16,15 @@ export default function About() {
     <>
       <PageHeader title={about.title} description={about.description} />
       <Section title={about.mission.title}>
-        <p className="max-w-prose">{about.mission.text}</p>
+        <Reveal>
+          <p className="max-w-prose">{about.mission.text}</p>
+        </Reveal>
       </Section>
       <Section title={about.join.title}>
-        <p className="mb-6 max-w-prose">{about.join.text}</p>
-        <ButtonLink to={about.join.link.to}>{about.join.link.label}</ButtonLink>
+        <Reveal>
+          <p className="mb-6 max-w-prose">{about.join.text}</p>
+          <ButtonLink to={about.join.link.to}>{about.join.link.label}</ButtonLink>
+        </Reveal>
       </Section>
     </>
   );

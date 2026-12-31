@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { Reveal } from "./reveal";
+
 type StatusPageProps = {
   status?: number;
   title: string;
@@ -19,12 +21,14 @@ export function StatusPage({
 }: StatusPageProps) {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-28 lg:px-8">
-      {status && <p className="text-lg font-semibold text-brand">{status}</p>}
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-balance md:text-5xl">
-        {title}
-      </h1>
-      <p className="mt-4 max-w-xl text-lg text-muted">{description}</p>
-      <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
+      <Reveal fade={false}>
+        {status && <p className="font-mono text-2xl text-accent">{status}</p>}
+        <h1 className="mt-2 text-3xl font-bold text-balance md:text-5xl">
+          {title}
+        </h1>
+        <p className="mt-4 max-w-xl font-mono text-xl text-muted">{description}</p>
+        <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
+      </Reveal>
       {children}
     </section>
   );

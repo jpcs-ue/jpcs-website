@@ -6,6 +6,7 @@ import { getEvents } from "~/data/events";
 import type { Route } from "./+types/route";
 import { Activities } from "./_component/activities";
 import { Hero } from "./_component/hero";
+import { SmoothScroll } from "./_component/smooth-scroll";
 
 export function meta() {
   return [
@@ -21,6 +22,7 @@ export function loader() {
 export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <>
+      <SmoothScroll />
       <Hero />
       <Activities />
       <Section title={home.upcomingEventsTitle}>

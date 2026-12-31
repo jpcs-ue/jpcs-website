@@ -26,8 +26,9 @@ export function Topbar() {
         <Link
           to="/"
           aria-label={`${site.name} home`}
-          className="hidden text-xl font-bold tracking-tight text-brand md:block"
+          className="hidden items-center gap-3 font-title text-2xl md:flex"
         >
+          <img src="/logo.svg" alt="" width="36" height="36" />
           {site.name}
         </Link>
         <nav aria-label="Main" className="h-full w-full md:w-auto">
@@ -40,7 +41,7 @@ export function Topbar() {
                   className={({ isActive }) =>
                     `flex h-full flex-col items-center justify-center gap-1 border-t-2 text-xs font-medium -outline-offset-2 md:border-t-0 md:border-b-2 md:px-1 md:text-base ${
                       isActive
-                        ? "border-brand text-brand"
+                        ? "border-accent text-brand"
                         : "border-transparent text-muted hover:text-ink"
                     }`
                   }
