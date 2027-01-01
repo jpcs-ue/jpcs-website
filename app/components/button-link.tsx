@@ -13,7 +13,7 @@ export function ButtonLink({ variant = "primary", ...props }: ButtonLinkProps) {
   return (
     <Link
       {...props}
-      className={`inline-flex min-h-11 items-center justify-center rounded-md px-5 font-medium ${variants[variant]}`}
+      className={`inline-flex min-h-14 items-center justify-center rounded-md px-6 font-medium ${variants[variant]}`}
     />
   );
 }

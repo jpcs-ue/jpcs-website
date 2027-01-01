@@ -56,16 +56,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
-        <meta
-          name="theme-color"
-          content="#ffffff"
-          media="(prefers-color-scheme: light)"
-        />
-        <meta
-          name="theme-color"
-          content="#18181b"
-          media="(prefers-color-scheme: dark)"
-        />
+        <meta name="theme-color" content="#ffffff" />
         {site.url && (
           <>
             <meta property="og:image" content={`${site.url}/og-image.png`} />
@@ -90,7 +81,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {navigation.skipLink}
           </a>
           <Topbar />
-          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          {/* The padding leaves room for the wave that rises from the footer. */}
+          <main id="main" tabIndex={-1} className="flex-1 pb-(--wave-height) outline-none">
             {/* "user" stops movement for visitors who prefer reduced motion. */}
             <MotionConfig reducedMotion="user">{children}</MotionConfig>
           </main>

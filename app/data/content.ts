@@ -11,14 +11,31 @@ export type Event = {
   description: string;
 };
 
+export type Stat = {
+  value: number;
+  suffix: string;
+  label: string;
+  /** The pixel drawing beside the number. */
+  drawing: "members" | "calendar";
+};
+
+export type Value = {
+  /** The pixel drawing on the card. */
+  drawing: "calculator" | "target" | "cap";
+  title: string;
+  description: string;
+};
+
 export const site = {
   // TODO: add the address without a trailing slash, like "https://example.com".
   // Link previews on social media need it to show public/og-image.png.
   url: "",
   name: "JPCS",
   fullName: "Junior Philippine Computer Society",
+  campus: "UE - Manila",
+  campusFull: "University of the East - Manila",
   description:
-    "A student organization for people who study, build and care about computing.",
+    "Empowering the next generation of tech leaders through innovation, collaboration, and excellence.",
   // TODO: replace with the chapter's real contact details.
   email: "hello@example.com",
   location: "Campus address to be added",
@@ -33,38 +50,98 @@ export const navigation = {
   contact: { to: "/contact", label: "Contact" },
 };
 
+export const footer = {
+  // Shown above the links on every page except the contact page.
+  community: {
+    title: "Ready to shape the future?",
+    description:
+      "Join the Junior Philippine Computer Society - UE Manila Chapter and be part of the most dynamic tech community on campus.",
+    link: { to: "/contact", label: "Join the community" },
+  },
+  linksTitle: "Explore",
+};
+
 export const home = {
   meta: {
     title: `${site.name} | ${site.fullName}`,
     description: site.description,
   },
   hero: {
+    shortTitle: site.name,
     title: site.fullName,
+    campus: site.campus,
+    // The home page shows the start, then one word at a time. Screen readers
+    // and visitors who turn off animations get the full sentence instead.
     description: site.description,
-    primaryLink: { to: "/events", label: "See events" },
-    secondaryLink: { to: "/contact", label: "Contact us" },
+    descriptionStart: "Empowering the next generation of tech leaders through",
+    descriptionWords: ["innovation", "collaboration", "excellence"],
+    primaryLink: { to: "/events", label: "Discover more" },
+    secondaryLink: { to: "/contact", label: "Get in touch" },
   },
-  activities: {
-    title: "What we do",
+  chapter: {
+    eyebrow: "About the chapter",
+    // Each line slides in from its own side.
+    titleLines: ["A community of", "innovators"],
+    description:
+      "The Junior Philippine Computer Society UE Manila Chapter (JPCS-UE) is the premier student-led technology organization in the University of the East. We are dedicated to nurturing the potential of every ICT student, providing them with the resources, mentorship, and community needed to excel in the digital age.",
+    stats: [
+      { value: 50, suffix: "+", label: "Active members", drawing: "members" },
+      { value: 10, suffix: "+", label: "Annual events", drawing: "calendar" },
+    ] satisfies Stat[],
+  },
+  gallery: {
+    eyebrow: "Gallery",
+    title: "Moments from the chapter",
+    // The images are in gallery.ts.
+  },
+  campaigns: {
+    title: "Our events & campaigns",
+    description:
+      "Take a look at what we've been up to. From general assemblies to webinars, JPCS-UE is always active.",
+    // The images are in event-images.ts.
+    // Shown below the folder once it has closed.
+    folder: {
+      label: "Filed under: good times",
+      description: "There's always room for one more.",
+    },
+  },
+  values: {
+    titleLines: ["Core", "excellence"],
+    // One card each, which revolve around the title.
     items: [
       {
-        title: "Learn",
+        drawing: "calculator",
+        title: "Innovation",
         description:
-          "Workshops and talks on programming, design and technology.",
+          "Pushing boundaries in software development and emerging tech.",
       },
       {
-        title: "Build",
+        drawing: "target",
+        title: "Leadership",
         description:
-          "Projects you make with other students, from idea to release.",
+          "Developing the next generation of industry-ready tech leaders.",
       },
       {
-        title: "Meet",
+        drawing: "cap",
+        title: "Civic duty",
         description:
-          "Events that connect you with classmates and people in tech.",
+          "Using technology to solve real-world problems for the community.",
       },
-    ],
+    ] satisfies Value[],
   },
-  upcomingEventsTitle: "Upcoming events",
+  team: {
+    title: "Meet the team",
+    description: "The students who keep the chapter running.",
+    // The people are in team.ts. These are the labels on their cards.
+    labels: {
+      role: "Role",
+      yearLevel: "Year level",
+      hobbies: "Hobbies",
+      futureCareer: "Future career",
+      motto: "Motto",
+    },
+    link: { to: "/officers", label: "View all officers" },
+  },
 };
 
 export const about = {

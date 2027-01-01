@@ -46,10 +46,12 @@
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: only light;
     /* Height of the navigation bar with its border. On mobile it sits at the
        bottom, so it also covers the safe area. */
     --nav-bar: calc(4rem + 1px + env(safe-area-inset-bottom));
+    /* Height of the dithered waves between sections. */
+    --wave-height: clamp(10rem, 36svh, 20rem);
   }
 
   @media (width >= 48rem) {
@@ -58,18 +60,21 @@
     }
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-surface: #18181b;
-      --color-raised: #232327;
-      --color-line: #3f3f46;
-      --color-ink: #f4f4f5;
-      --color-muted: #b0b0b8;
-      --color-brand: #ff7468;
-      --color-brand-hover: #ff958b;
-      --color-on-brand: #18181b;
-      --color-accent: #faae40;
-    }
+  /*
+   * Dark mode is off for now. To use it, put data-theme="dark" on the <html>
+   * element in root.tsx.
+   */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-surface: #18181b;
+    --color-raised: #232327;
+    --color-line: #3f3f46;
+    --color-ink: #f4f4f5;
+    --color-muted: #b0b0b8;
+    --color-brand: #ff7468;
+    --color-brand-hover: #ff958b;
+    --color-on-brand: #18181b;
+    --color-accent: #faae40;
   }
 
   body {
@@ -80,6 +85,12 @@
   h2,
   h3 {
     @apply font-title;
+  }
+
+  ::selection {
+    background: #ffe14d;
+    /* Set here because gradient text is transparent. */
+    color: #18181b;
   }
 
   :focus-visible {

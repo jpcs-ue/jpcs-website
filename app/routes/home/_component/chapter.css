@@ -1,0 +1,89 @@
+/*
+ * The heading's area is taller than the screen, so the heading stays pinned
+ * while the extra height scrolls by. chapter.tsx moves its lines meanwhile.
+ */
+.chapter-intro {
+  height: 320svh;
+}
+
+.chapter-pinned {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: calc(100svh - var(--nav-bar));
+  align-items: center;
+  /* Hides the lines at the sides, but lets the light shine out below. */
+  overflow: clip visible;
+}
+
+@media (width >= 48rem) {
+  .chapter-pinned {
+    top: var(--nav-bar);
+  }
+}
+
+.chapter-heading {
+  position: relative;
+  /* Also limited by height, so it fits on phones held sideways. */
+  font-size: min(11.5vw, 28svh, 10rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/*
+ * Beside the second line, in the space it leaves free. That line is about
+ * 5.5em wide. Rounding to the 14 columns keeps all pixels the same size.
+ */
+.chapter-bulb {
+  position: absolute;
+  top: 1.2em;
+  right: 0;
+  width: min(100% - 5.65em, 35svh - 3rem);
+  width: round(down, min(100% - 5.65em, 35svh - 3rem), 14px);
+}
+
+/* Tall screens have more room below the heading. */
+@media (orientation: portrait) {
+  .chapter-bulb {
+    position: static;
+    margin: 2.5rem auto 0;
+    width: min(44vw, 26svh);
+    width: round(down, min(44vw, 26svh), 14px);
+  }
+}
+
+/* Sized by its card. Both drawings are 20 columns, so pixels stay equal. */
+.stat-drawing {
+  width: min(34cqw, 11rem);
+  width: round(down, min(34cqw, 11rem), 20px);
+}
+
+/* Without scroll effects, show everything in place. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .chapter-intro,
+  .chapter-pinned {
+    position: static;
+    height: auto;
+  }
+
+  .chapter-pinned {
+    padding-block: 4rem 3rem;
+  }
+
+  .chapter-line {
+    transform: none !important;
+  }
+
+  .chapter-word {
+    opacity: 1 !important;
+  }
+}
+
+/* The bulb beside the heading hangs below it, so keep the text clear of it. */
+@media (prefers-reduced-motion: reduce) and (orientation: landscape),
+  (scripting: none) and (orientation: landscape) {
+  .chapter-heading {
+    padding-bottom: 20svh;
+  }
+}

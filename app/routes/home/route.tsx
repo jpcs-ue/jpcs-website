@@ -1,12 +1,14 @@
-import { EventList } from "~/components/event-list";
-import { Section } from "~/components/section";
-import { events, home } from "~/data/content";
-import { getEvents } from "~/data/events";
+import { WaveDivider } from "~/components/wave-divider";
+import { home } from "~/data/content";
 
-import type { Route } from "./+types/route";
-import { Activities } from "./_component/activities";
+import { Campaigns } from "./_component/campaigns";
+import { Chapter } from "./_component/chapter";
+import { Gallery } from "./_component/gallery";
+import { GridPattern } from "./_component/grid-pattern";
 import { Hero } from "./_component/hero";
 import { SmoothScroll } from "./_component/smooth-scroll";
+import { Team } from "./_component/team";
+import { Values } from "./_component/values";
 
 export function meta() {
   return [
@@ -15,22 +17,22 @@ export function meta() {
   ];
 }
 
-export function loader() {
-  return { events: getEvents().upcoming.slice(0, 2) };
-}
-
-export default function Home({ loaderData }: Route.ComponentProps) {
+export default function Home() {
   return (
     <>
       <SmoothScroll />
-      <Hero />
-      <Activities />
-      <Section title={home.upcomingEventsTitle}>
-        <EventList
-          events={loaderData.events}
-          emptyMessage={events.upcomingEmpty}
-        />
-      </Section>
+      <GridPattern>
+        <Hero />
+        <Chapter />
+        <WaveDivider shape="drip" />
+        <Gallery />
+        <WaveDivider shape="ribbon" />
+        <Campaigns />
+        <WaveDivider shape="rise" color="orange" />
+        <Values />
+        <WaveDivider shape="drip" color="orange" />
+        <Team />
+      </GridPattern>
     </>
   );
 }

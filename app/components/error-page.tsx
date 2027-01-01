@@ -22,7 +22,7 @@ export function ErrorPage({ status, stack }: ErrorPageProps) {
             {/* A full page load, so it also recovers from a broken app state. */}
             <a
               href=""
-              className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-5 font-medium text-on-brand hover:bg-brand-hover"
+              className="inline-flex min-h-14 items-center justify-center rounded-md bg-brand px-6 font-medium text-on-brand hover:bg-brand-hover"
             >
               {error.retryLabel}
             </a>

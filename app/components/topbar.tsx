@@ -26,7 +26,7 @@ export function Topbar() {
         <Link
           to="/"
           aria-label={`${site.name} home`}
-          className="hidden items-center gap-3 font-title text-2xl md:flex"
+          className="hidden h-full items-center gap-3 font-title text-2xl md:flex"
         >
           <img src="/logo.svg" alt="" width="36" height="36" />
           {site.name}

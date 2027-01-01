@@ -1,0 +1,104 @@
+.hero-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Also limited by height, so the hero fits on phones held sideways. */
+  font-size: min(17vw, 24svh, 10rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  /* Only the visible parts react to hover, not the empty space beside them. */
+  pointer-events: none;
+}
+
+.hero-title > * {
+  pointer-events: auto;
+}
+
+.hero-title-bracket {
+  height: 0.72em;
+  flex: none;
+  /* Padding instead of a gap, so the pointer never leaves in between. The
+     closing bracket is mirrored, so this is its left side. */
+  box-sizing: content-box;
+  padding-right: 0.15em;
+}
+
+/* Fits the short name at first, then grows to push the brackets apart. */
+.hero-title-window {
+  position: relative;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-align: center;
+  transition: flex-grow 1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.hero-title-short,
+.hero-title-marquee {
+  transition: opacity 0.4s;
+}
+
+.hero-title-marquee {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  display: flex;
+  opacity: 0;
+}
+
+.hero-title-static {
+  display: none;
+}
+
+.hero-campus {
+  font-size: min(7vw, 9svh, 3.5rem);
+  line-height: 1.2;
+  /* A white outline behind the letters, so they stand out from the pixels. */
+  -webkit-text-stroke: 0.2em white;
+  paint-order: stroke fill;
+}
+
+/* On each piece of text, because a gradient cannot clip to moving children. */
+.hero-title-text {
+  background: linear-gradient(#faae40 15%, #f05a28 85%);
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-title[data-open="true"] {
+  .hero-title-window {
+    flex-grow: 1;
+  }
+
+  .hero-title-short {
+    opacity: 0;
+  }
+
+  .hero-title-marquee {
+    opacity: 1;
+    transition-delay: 0.3s;
+  }
+}
+
+/* Without movement, show the full name between the brackets. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .hero-title {
+    gap: 0.3em;
+    font-size: min(9vw, 14svh, 5rem);
+    white-space: normal;
+  }
+
+  .hero-title-window {
+    flex-grow: 0 !important;
+  }
+
+  .hero-title-short,
+  .hero-title-marquee {
+    display: none;
+  }
+
+  .hero-title-static {
+    display: block;
+    max-width: 7.5em;
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,155 @@
+.values {
+  position: relative;
+  height: 190svh;
+}
+
+/*
+ * A separate layer, so the pointer pixels show above it. Its clip-path cuts
+ * the dots off at the edges of the section, even though they are fixed.
+ */
+.values-background {
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  background: #f05a28;
+  clip-path: inset(0);
+}
+
+/* Polka dots of 4px pixels. Fixed, so they stay in place on the screen. */
+.values-dots {
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23f7854a' d='M4 2h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1zM16 14h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z'/%3E%3C/svg%3E")
+    center / 96px 96px;
+}
+
+/* Stays pinned while the section scrolls by. */
+.values-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: calc(100svh - var(--nav-bar));
+  align-items: center;
+  justify-content: center;
+  overflow: clip visible;
+}
+
+@media (width >= 48rem) {
+  .values-stage {
+    top: var(--nav-bar);
+  }
+}
+
+/* The line that the cards follow, behind everything else on the stage. */
+.values-path {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -200;
+  max-width: none;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.values-title {
+  position: relative;
+  z-index: 0;
+  font-size: min(12.5vw, 13svh, 6rem);
+  line-height: 1.05;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* An outline, so it stays readable on the orange and over the cards. */
+  -webkit-text-stroke: 0.12em #8a070a;
+  paint-order: stroke fill;
+}
+
+.values-title-line {
+  display: block;
+}
+
+.values-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(17rem, 60vw);
+  will-change: transform;
+}
+
+.values-drawing {
+  height: clamp(3rem, 7.5svh, 4.5rem);
+}
+
+/* Phones held sideways: one line of title and flatter cards. */
+@media (height < 30rem) {
+  .values-title-line {
+    display: inline;
+  }
+
+  .values-card {
+    width: 17rem;
+  }
+
+  /* The drawing goes beside the text. */
+  .values-card-content {
+    display: grid;
+    padding: 0.75rem 1rem;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    text-align: left;
+  }
+
+  .values-card-content > h3,
+  .values-card-content > p {
+    margin-top: 0;
+    grid-column: 2;
+  }
+
+  .values-drawing {
+    width: 3rem;
+    grid-row: span 2;
+  }
+}
+
+/* Without scroll effects, show the cards below the title. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .values {
+    height: auto;
+  }
+
+  .values-stage {
+    position: static;
+    height: auto;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 5rem 1rem;
+  }
+
+  .values-dots {
+    position: absolute;
+  }
+
+  .values-path {
+    display: none;
+  }
+
+  .values-cards {
+    display: grid;
+    width: 100%;
+    max-width: 64rem;
+    gap: 1.5rem;
+  }
+
+  .values-card {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+
+  @media (width >= 48rem) {
+    .values-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

@@ -1,0 +1,88 @@
+/*
+ * A tall section. The title stays pinned in the middle of the screen while
+ * the frames scroll past. gallery.tsx gives each frame its own speed.
+ */
+.gallery {
+  position: relative;
+  /* Keeps the z-indexes of the images inside the section. */
+  isolation: isolate;
+  height: 340svh;
+  /* Room for the wave that hangs from the section above. */
+  padding-top: clamp(5rem, 18svh, 10rem);
+}
+
+.gallery-pinned {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: calc(100svh - var(--nav-bar));
+  align-items: center;
+  justify-content: center;
+}
+
+@media (width >= 48rem) {
+  .gallery-pinned {
+    top: var(--nav-bar);
+  }
+}
+
+.gallery-heading {
+  font-size: min(11vw, 20svh, 8rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.gallery-images {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gallery-frame {
+  position: absolute;
+  width: min(var(--width) * 1.75vw, var(--width) * 2svh);
+  pointer-events: auto;
+}
+
+@media (width >= 48rem) {
+  .gallery-frame {
+    width: min(var(--width) * 1vw, var(--width) * 2svh);
+  }
+}
+
+/* Without scroll effects, show the title and a plain grid. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .gallery {
+    height: auto;
+    padding-block: clamp(11rem, 38svh, 21rem) clamp(7rem, 24svh, 13rem);
+  }
+
+  .gallery-pinned {
+    position: static;
+    height: auto;
+  }
+
+  .gallery-images {
+    position: static;
+    display: grid;
+    max-width: 72rem;
+    margin: 3rem auto 0;
+    padding-inline: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (width >= 48rem) {
+    .gallery-images {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .gallery-frame {
+    position: relative;
+    inset: auto !important;
+    width: 100%;
+    aspect-ratio: 4 / 3 !important;
+    transform: none !important;
+  }
+}

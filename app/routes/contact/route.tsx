@@ -24,14 +24,14 @@ export default function Contact() {
               <h3 className="font-semibold">{contact.emailLabel}</h3>
               <a
                 href={`mailto:${site.email}`}
-                className="inline-block py-2 break-all text-brand hover:underline"
+                className="flex min-h-12 items-center break-all text-brand hover:underline"
               >
                 {site.email}
               </a>
             </div>
             <div>
               <h3 className="font-semibold">{contact.locationLabel}</h3>
-              <p className="py-2 text-muted">{site.location}</p>
+              <p className="flex min-h-12 items-center text-muted">{site.location}</p>
             </div>
           </address>
         </Reveal>

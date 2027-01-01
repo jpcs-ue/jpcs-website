@@ -1,0 +1,30 @@
+.hero-description-words {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* All words share one spot, as wide as the longest, so nothing moves around. */
+.hero-description-words > * {
+  grid-area: 1 / 1;
+}
+
+.hero-description-pixels {
+  background: linear-gradient(90deg, #faae40, #f05a28, #be1e2d);
+}
+
+.hero-description-static {
+  display: none;
+}
+
+/* Without movement, show the whole sentence. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .hero-description-moving {
+    display: none;
+  }
+
+  .hero-description-static {
+    display: inline;
+  }
+}

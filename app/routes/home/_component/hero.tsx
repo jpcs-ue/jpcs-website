@@ -1,8 +1,14 @@
-import { motion, type Variants } from "motion/react";
+import { motion, useScroll, useTransform, type Variants } from "motion/react";
+import { useRef } from "react";
 
-import { ButtonLink } from "~/components/button-link";
+import { DitherWave } from "~/components/dither-wave";
+import { PixelButton } from "~/components/pixel-button";
 import { useContentVisible } from "~/components/splash";
 import { home } from "~/data/content";
+
+import { CircuitPixels } from "./circuit-pixels";
+import { HeroDescription } from "./hero-description";
+import { HeroTitle } from "./hero-title";
 
 const { hero } = home;
 
@@ -22,41 +28,65 @@ const item: Variants = {
 
 export function Hero() {
   const isContentVisible = useContentVisible();
+  const sectionRef = useRef<HTMLElement>(null);
+  // 0 at the top of the page, 1 when the hero has scrolled out of view.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 240]);
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
     // Fills the screen together with the navigation bar.
-    <section className="flex min-h-[calc(100svh-var(--nav-bar))] items-center border-b border-line bg-raised">
+    <section
+      ref={sectionRef}
+      className="relative flex min-h-[calc(100svh-var(--nav-bar))] items-center"
+    >
+      <CircuitPixels />
+      <DitherWave />
       <motion.div
-        variants={container}
-        initial="hidden"
-        animate={isContentVisible ? "visible" : "hidden"}
-        className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:px-8"
+        style={{ y, opacity }}
+        className="relative w-full motion-reduce:transform-none! motion-reduce:opacity-100!"
       >
-        <motion.h1
-          data-animated
-          variants={item}
-          className="max-w-3xl text-4xl font-bold text-balance md:text-6xl"
-        >
-          {hero.title}
-        </motion.h1>
-        <motion.p
-          data-animated
-          variants={item}
-          className="mt-5 max-w-xl font-mono text-xl text-muted md:text-2xl"
-        >
-          {hero.description}
-        </motion.p>
         <motion.div
-          data-animated
-          variants={item}
-          className="mt-8 flex flex-wrap gap-3"
+          variants={container}
+          initial="hidden"
+          animate={isContentVisible ? "visible" : "hidden"}
+          className="flex w-full flex-col items-stretch px-4 py-[min(2.5rem,6svh)] text-center sm:px-6 lg:px-8"
         >
-          <ButtonLink to={hero.primaryLink.to}>
-            {hero.primaryLink.label}
-          </ButtonLink>
-          <ButtonLink to={hero.secondaryLink.to} variant="secondary">
-            {hero.secondaryLink.label}
-          </ButtonLink>
+          <motion.div data-animated variants={item}>
+            <HeroTitle />
+            <p
+              data-fade-pointer
+              className="hero-campus mx-auto w-fit font-title text-brand"
+            >
+              {hero.campus}
+            </p>
+          </motion.div>
+          <motion.p
+            data-animated
+            variants={item}
+            data-keep-clear
+            data-fade-pointer
+            className="mx-auto mt-[min(1.25rem,3svh)] w-fit max-w-3xl text-balance font-mono text-xl text-muted md:text-2xl"
+          >
+            <HeroDescription />
+          </motion.p>
+          <motion.div
+            data-animated
+            variants={item}
+            data-keep-clear
+            data-fade-pointer
+            className="mx-auto mt-[min(2rem,5svh)] flex w-fit flex-wrap justify-center gap-x-2 gap-y-3"
+          >
+            <PixelButton to={hero.primaryLink.to} hasArrow>
+              {hero.primaryLink.label}
+            </PixelButton>
+            <PixelButton to={hero.secondaryLink.to} variant="secondary">
+              {hero.secondaryLink.label}
+            </PixelButton>
+          </motion.div>
         </motion.div>
       </motion.div>
     </section>
