@@ -5,3 +5,6 @@
 # React Router
 /.react-router/
 /build/
+
+# Full-size photos. The site uses the WebP versions in public.
+/image-originals/

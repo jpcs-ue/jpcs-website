@@ -39,8 +39,11 @@ const MAX_FRAMES = 12;
 /** Images set off at slightly different times, up to this much later. */
 const MAX_DELAY = 0.12;
 
-/** Heights of the images compared to their width. Repeats. */
-const ratios = [1, 1.03, 0.8, 1.25, 1.2, 0.85, 1.1, 0.95, 0.85, 1.15];
+/**
+ * Heights of the images compared to their width. Repeats. Most posters are
+ * square, so these stay close to it and don't cut off their text.
+ */
+const ratios = [1, 1.08, 1.04, 1.1, 1.06, 1, 1.1, 1.02, 1.08, 1];
 /** How far down each column starts, compared to the width of an image. */
 const columnStarts = [0.08, 0, 0.16, 0.06];
 

@@ -122,7 +122,7 @@ function Member({ member, arrangement }: MemberProps) {
       </Drift>
       <Drift part="career" drift={drifts.career} progress={progress}>
         <Card label={labels.futureCareer} color="bg-[#27272a] text-white">
-          {member.futureCareer}
+          {member.future}
         </Card>
       </Drift>
       <Drift part="motto" drift={drifts.motto} progress={progress}>

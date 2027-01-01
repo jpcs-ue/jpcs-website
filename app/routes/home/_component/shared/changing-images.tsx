@@ -92,6 +92,7 @@ export function FadingImage({ image }: { image: GalleryImage }) {
         src={image.src}
         alt={image.alt}
         loading="lazy"
+        style={{ objectPosition: image.position }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         // Stays solid underneath until the new image covers it.

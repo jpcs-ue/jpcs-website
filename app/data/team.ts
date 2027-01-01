@@ -1,10 +1,6 @@
-export type TeamMember = {
-  name: string;
-  role: string;
-  yearLevel: string;
-  hobbies: string[];
-  futureCareer: string;
-  motto: string;
+import { type Officer, officerGroups } from "./officers";
+
+export type TeamMember = Officer & {
   photo: {
     /** Path inside the public folder. Use a headshot without a background. */
     src: string;
@@ -14,36 +10,26 @@ export type TeamMember = {
 };
 
 /**
- * The three people on the home page. Put their photos in public/team, as PNG
- * or WebP with a transparent background, cut off at the bottom edge.
- * TODO: replace the placeholders with real people.
+ * The three people on the home page, by their role in officers.ts, which has
+ * everything else about them. Put their photos in public/team, as PNG or WebP
+ * with a transparent background, cut off at the bottom edge.
  */
-export const teamMembers: TeamMember[] = [
-  {
-    name: "First Officer",
-    role: "President",
-    yearLevel: "To be added",
-    hobbies: ["Hobby one", "Hobby two", "Hobby three"],
-    futureCareer: "Dream job goes here",
-    motto: "A motto to live by goes here.",
-    photo: { src: "/team/member-1.png", alt: "Placeholder for a headshot" },
+const photos: Record<string, TeamMember["photo"]> = {
+  President: {
+    src: "/team/president.webp",
+    alt: "Aldrin Noel Bandoy in a cap and glasses, resting their cheek on one hand",
   },
-  {
-    name: "Second Officer",
-    role: "Vice President",
-    yearLevel: "To be added",
-    hobbies: ["Hobby one", "Hobby two", "Hobby three"],
-    futureCareer: "Dream job goes here",
-    motto: "A motto to live by goes here.",
-    photo: { src: "/team/member-2.png", alt: "Placeholder for a headshot" },
+  "VP Internal": {
+    src: "/team/vp-internal.webp",
+    alt: "Louiegie Roldan smiling, in a white uniform with a UE lanyard",
   },
-  {
-    name: "Third Officer",
-    role: "Secretary",
-    yearLevel: "To be added",
-    hobbies: ["Hobby one", "Hobby two", "Hobby three"],
-    futureCareer: "Dream job goes here",
-    motto: "A motto to live by goes here.",
-    photo: { src: "/team/member-3.png", alt: "Placeholder for a headshot" },
+  "VP External": {
+    src: "/team/vp-external.webp",
+    alt: "Euwin Johnmiel Leongsun in a dark blue shirt, turned slightly to the side",
   },
-];
+};
+
+export const teamMembers: TeamMember[] = officerGroups
+  .flatMap(({ rows }) => rows.flat())
+  .filter(({ role }) => role in photos)
+  .map((officer) => ({ ...officer, photo: photos[officer.role] }));

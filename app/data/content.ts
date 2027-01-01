@@ -166,7 +166,7 @@ export const home = {
   team: {
     title: "Meet the team",
     description: "The students who keep the chapter running.",
-    // The people are in team.ts. These are the labels on their cards.
+    // The people are in officers.ts, and their photos in team.ts. These are the labels on their cards.
     labels: {
       role: "Role",
       yearLevel: "Year level",
