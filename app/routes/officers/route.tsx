@@ -1,5 +1,5 @@
-import { PageHeader } from "~/components/page-header";
-import { Section } from "~/components/section";
+import { PageHeader } from "~/components/layout/page-header";
+import { Section } from "~/components/layout/section";
 import { officers } from "~/data/content";
 
 import { OfficerList } from "./_component/officer-list";

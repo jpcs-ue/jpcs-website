@@ -1,6 +1,6 @@
-import { PageHeader } from "~/components/page-header";
-import { Reveal } from "~/components/reveal";
-import { Section } from "~/components/section";
+import { PageHeader } from "~/components/layout/page-header";
+import { Reveal } from "~/components/ui/reveal";
+import { Section } from "~/components/layout/section";
 import { contact, site } from "~/data/content";
 
 export function meta() {
@@ -19,20 +19,30 @@ export default function Contact() {
       />
       <Section title={contact.detailsTitle}>
         <Reveal>
-          <address className="grid gap-6 not-italic sm:grid-cols-2">
-            <div>
-              <h3 className="font-semibold">{contact.emailLabel}</h3>
-              <a
-                href={`mailto:${site.email}`}
-                className="flex min-h-12 items-center break-all text-brand hover:underline"
-              >
-                {site.email}
-              </a>
-            </div>
-            <div>
-              <h3 className="font-semibold">{contact.locationLabel}</h3>
-              <p className="flex min-h-12 items-center text-muted">{site.location}</p>
-            </div>
+          <address className="not-italic">
+            <dl className="grid gap-6 sm:grid-cols-2">
+              <div>
+                <dt className="font-title font-semibold">
+                  {contact.emailLabel}
+                </dt>
+                <dd>
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="flex min-h-12 items-center break-all text-brand hover:underline"
+                  >
+                    {site.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="font-title font-semibold">
+                  {contact.locationLabel}
+                </dt>
+                <dd className="flex min-h-12 items-center text-muted">
+                  {site.location}
+                </dd>
+              </div>
+            </dl>
           </address>
         </Reveal>
       </Section>

@@ -1,6 +1,6 @@
-import { EventList } from "~/components/event-list";
-import { PageHeader } from "~/components/page-header";
-import { Section } from "~/components/section";
+import { EventList } from "~/components/ui/event-list";
+import { PageHeader } from "~/components/layout/page-header";
+import { Section } from "~/components/layout/section";
 import { events } from "~/data/content";
 import { getEvents } from "~/data/events";
 

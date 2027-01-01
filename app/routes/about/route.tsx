@@ -1,7 +1,7 @@
-import { ButtonLink } from "~/components/button-link";
-import { PageHeader } from "~/components/page-header";
-import { Reveal } from "~/components/reveal";
-import { Section } from "~/components/section";
+import { ButtonLink } from "~/components/ui/button-link";
+import { PageHeader } from "~/components/layout/page-header";
+import { Reveal } from "~/components/ui/reveal";
+import { Section } from "~/components/layout/section";
 import { about } from "~/data/content";
 
 export function meta() {

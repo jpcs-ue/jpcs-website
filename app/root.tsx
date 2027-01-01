@@ -9,13 +9,13 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import { ErrorPage } from "./components/error-page";
-import { Footer } from "./components/footer";
-import { NotFoundPage } from "./components/not-found-page";
-import { SplashProvider } from "./components/splash";
-import { Topbar } from "./components/topbar";
+import { ErrorPage } from "./components/status/error-page";
+import { Footer } from "./components/layout/footer";
+import { NotFoundPage } from "./components/status/not-found-page";
+import { SplashProvider } from "./components/layout/splash";
+import { Topbar } from "./components/layout/topbar";
 import { navigation, site } from "./data/content";
-import "./app.css";
+import "./css/app.css";
 
 const googleFonts =
   "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Pixelify+Sans:wght@400..700&family=Tektur:wght@400..900&display=swap";
