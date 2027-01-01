@@ -10,4 +10,6 @@ export default [
   route("tools/target", "routes/tools/target/route.tsx"),
   route("tools/final", "routes/tools/final/route.tsx"),
   route("contact", "routes/contact/route.tsx"),
+  route("robots.txt", "seo/robots.ts"),
+  route("sitemap.xml", "seo/sitemap.ts"),
 ] satisfies RouteConfig;

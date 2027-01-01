@@ -34,8 +34,9 @@ export type Social = {
 };
 
 export const site = {
-  // TODO: add the address without a trailing slash, like "https://example.com".
-  // Link previews on social media need it to show public/og-image.png.
+  // TODO: add the final address, like "https://www.example.com". Search engines
+  // and link previews use the address of each visit until then, which can list
+  // the site twice if it has more than one.
   url: "",
   name: "JPCS",
   fullName: "Junior Philippine Computer Society",
@@ -97,8 +98,9 @@ export const footer = {
 
 export const home = {
   meta: {
-    title: `${site.name} | ${site.fullName}`,
-    description: site.description,
+    title: `${site.name} UE Manila | ${site.fullName}`,
+    description:
+      "JPCS UE Manila is the student tech organization of the University of the East. Join our hackathons, tech talks, webinars and competitions for ICT students.",
   },
   hero: {
     shortTitle: site.name,
@@ -180,8 +182,9 @@ export const home = {
 
 export const about = {
   meta: {
-    title: `About | ${site.name}`,
-    description: `About the ${site.fullName}.`,
+    title: `About us and our officers | ${site.name} UE Manila`,
+    description:
+      "Read the story, vision and mission of the Junior Philippine Computer Society at UE Manila, and meet the officers and adviser behind the chapter.",
   },
   title: "About us",
   description:
@@ -226,8 +229,9 @@ export const about = {
 
 export const tools = {
   meta: {
-    title: `Student tools | ${site.name}`,
-    description: `Free tools for students by the ${site.fullName}.`,
+    title: `Free GWA and grade calculators for UE students | ${site.name}`,
+    description:
+      "Free tools for University of the East students: compute your GWA, check your Latin honors, and find the grades you need to reach your target.",
   },
   title: "Student tools",
   description:
@@ -297,9 +301,9 @@ export type Guide = { title: string; lines: string[] };
 
 export const targetTool = {
   meta: {
-    title: `Target GWA calculator | ${site.name}`,
+    title: `Target GWA calculator for UE students | ${site.name} UE Manila`,
     description:
-      "Find the average grade you need in your remaining units to reach your goal GWA.",
+      "Enter your current GWA and units to find the average grade you need in your remaining units to reach your goal. Free, with no account needed.",
   },
   title: "Target GWA",
   description: "Find the average grade you need to reach your goal.",
@@ -342,9 +346,9 @@ export const targetTool = {
 
 export const gwaTool = {
   meta: {
-    title: `Academic hub | ${site.name}`,
+    title: `GWA calculator and Latin honors tracker | ${site.name} UE Manila`,
     description:
-      "Track your GWA, Latin honors and scholarships, with import from the student portal.",
+      "Compute your UE GWA and see if you qualify for Latin honors or a scholarship. Import your grades from the student portal or type them in. Free.",
   },
   title: "Academic hub",
   description: "Track your GWA, Latin honors and scholarships.",
@@ -448,9 +452,9 @@ export const gwaTool = {
 
 export const gradeTool = {
   meta: {
-    title: `Grade calculator | ${site.name}`,
+    title: `UE grade calculator: prelim, midterm and final | ${site.name}`,
     description:
-      "Compute your prelim, midterm and final grades, and the scores you need to reach your target.",
+      "Compute your prelim, midterm and final grades with UE's grading system, and see the scores you still need to pass or reach your target grade.",
   },
   title: "Grade calculator",
   description: "See your grade, and the scores you need to reach your target.",
@@ -533,8 +537,9 @@ export const gradeTool = {
 
 export const contact = {
   meta: {
-    title: `Contact | ${site.name}`,
-    description: `Contact the ${site.fullName}.`,
+    title: `Contact us | ${site.name} UE Manila`,
+    description:
+      "Reach JPCS UE Manila by email, on Facebook, Instagram or LinkedIn, or visit us at the University of the East, C.M. Recto Ave, Sampaloc, Manila.",
   },
   title: "Contact us",
   description:

@@ -15,7 +15,8 @@ import { NotFoundPage } from "./components/status/not-found-page";
 import { SmoothScroll } from "./components/layout/smooth-scroll";
 import { SplashProvider } from "./components/layout/splash";
 import { Topbar } from "./components/layout/topbar";
-import { navigation, site } from "./data/content";
+import { navigation } from "./data/content";
+import { siteUrl } from "./seo/site-url";
 import "./css/app.css";
 
 const googleFonts =
@@ -48,6 +49,16 @@ export const links: Route.LinksFunction = () => [
   { rel: "manifest", href: "/site.webmanifest" },
 ];
 
+/** For the addresses in page-meta.ts, which have to be complete. */
+export function loader({ request }: Route.LoaderArgs) {
+  return { url: siteUrl(request) };
+}
+
+/** The address stays the same, so moving between pages doesn't ask again. */
+export function shouldRevalidate() {
+  return false;
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -58,12 +69,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
         <meta name="theme-color" content="#ffffff" />
-        {site.url && (
-          <>
-            <meta property="og:image" content={`${site.url}/og-image.png`} />
-            <meta name="twitter:card" content="summary_large_image" />
-          </>
-        )}
         <Meta />
         <Links />
         {/* Scripts end the intro and reveal content, so skip both without them. */}
