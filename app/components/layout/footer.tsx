@@ -51,12 +51,12 @@ function Community() {
   return (
     <section
       aria-labelledby="community-heading"
-      className="relative flex min-h-[75svh] items-center justify-center py-20 text-center text-white"
+      className="relative flex min-h-[calc(75*var(--svh))] items-center justify-center py-20 text-center text-white"
     >
       <div data-keep-clear data-fade-pointer className="max-w-4xl">
         <h2
           id="community-heading"
-          className="text-[clamp(2.25rem,min(8vw,13svh),6rem)] leading-[1.05] text-balance"
+          className="text-[clamp(2.25rem,min(8vw,calc(13*var(--svh))),6rem)] leading-[1.05] text-balance"
         >
           {title}
         </h2>

@@ -47,8 +47,14 @@
 @layer base {
   :root {
     color-scheme: only light;
+    /*
+     * 1% of the screen height. Use this instead of svh: some phone browsers
+     * change svh when their toolbar hides, which makes the page jump.
+     * screen-height.ts keeps it fixed on touch screens.
+     */
+    --svh: 1svh;
     /* Height of the dithered waves between sections. */
-    --wave-height: clamp(10rem, 36svh, 20rem);
+    --wave-height: clamp(10rem, calc(36 * var(--svh)), 20rem);
   }
 
   /*

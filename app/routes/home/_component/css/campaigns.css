@@ -1,7 +1,7 @@
 .campaigns {
   position: relative;
   /* Room for the wave that rises from the section below. */
-  padding-bottom: clamp(6rem, 18svh, 10rem);
+  padding-bottom: clamp(6rem, calc(18 * var(--svh)), 10rem);
 }
 
 /*
@@ -28,13 +28,13 @@
  * exact height of the scene and moves everything on the stage.
  */
 .campaigns-scene {
-  height: 400svh;
+  height: calc(400 * var(--svh));
 }
 
 .campaigns-stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: calc(100 * var(--svh));
   /* The grid of images is taller than the stage. */
   overflow: clip visible;
 }

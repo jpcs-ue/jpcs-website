@@ -131,7 +131,8 @@ export function PointerPixels() {
     };
 
     const followPointer = (event: PointerEvent) => {
-      if (reducedMotion.matches) return;
+      // Drawing while a finger scrolls makes phones lag.
+      if (reducedMotion.matches || event.pointerType === "touch") return;
 
       const x = event.clientX;
       const y = event.clientY + window.scrollY;
@@ -164,7 +165,7 @@ export function PointerPixels() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 size-full"
+      className="pointer-events-none fixed inset-0 -z-10 size-full pointer-coarse:hidden"
     />
   );
 }

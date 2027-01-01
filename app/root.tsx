@@ -12,6 +12,7 @@ import type { Route } from "./+types/root";
 import { ErrorPage } from "./components/status/error-page";
 import { Footer } from "./components/layout/footer";
 import { NotFoundPage } from "./components/status/not-found-page";
+import { keepScreenHeight } from "./components/layout/screen-height";
 import { SmoothScroll } from "./components/layout/smooth-scroll";
 import { SplashProvider } from "./components/layout/splash";
 import { Topbar } from "./components/layout/topbar";
@@ -61,7 +62,8 @@ export function shouldRevalidate() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // The script below adds a style before React starts.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta
@@ -71,6 +73,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="theme-color" content="#ffffff" />
         <Meta />
         <Links />
+        {/* Runs before the first paint, so nothing moves afterwards. */}
+        <script dangerouslySetInnerHTML={{ __html: keepScreenHeight }} />
         {/* Scripts end the intro and reveal content, so skip both without them. */}
         <noscript>
           <style>{`[data-animated] { opacity: 1 !important; transform: none !important; } .splash { display: none; }`}</style>

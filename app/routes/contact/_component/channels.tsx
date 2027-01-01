@@ -33,7 +33,7 @@ export function Channels() {
     // The padding leaves room for the waves of the sections around it.
     <section
       aria-labelledby="channels-heading"
-      className="mx-auto w-full max-w-6xl px-4 pt-[clamp(13rem,46svh,26rem)] pb-[calc(var(--wave-height)+4rem)] sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-6xl px-4 pt-[clamp(13rem,calc(46*var(--svh)),26rem)] pb-[calc(var(--wave-height)+4rem)] sm:px-6 lg:px-8"
     >
       <Reveal>
         <h2

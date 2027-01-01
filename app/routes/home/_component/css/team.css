@@ -2,7 +2,7 @@
   max-width: 76rem;
   margin-inline: auto;
   /* The top leaves room for the wave that hangs from the section above. */
-  padding: clamp(13rem, 46svh, 26rem) 1rem 6rem;
+  padding: clamp(13rem, calc(46 * var(--svh)), 26rem) 1rem 6rem;
 }
 
 @media (width >= 48rem) {
@@ -12,7 +12,7 @@
 }
 
 .team-heading {
-  font-size: min(11vw, 20svh, 7rem);
+  font-size: min(11vw, calc(20 * var(--svh)), 7rem);
   line-height: 1.05;
 }
 
@@ -34,6 +34,8 @@
 .team-part {
   position: relative;
   min-width: 0;
+  /* Its own layer, so scrolling moves it without drawing it again. */
+  will-change: transform;
 }
 
 .team-name-text {

@@ -59,7 +59,7 @@ export function PhoneMenu() {
         {/* Scrolls on screens that are too low for all links. */}
         <ul
           data-lenis-prevent
-          className="pixel-corners relative max-h-[calc(100svh-7rem)] overflow-y-auto overscroll-contain bg-white px-4 py-4"
+          className="pixel-corners relative max-h-[calc(100*var(--svh)-7rem)] overflow-y-auto overscroll-contain bg-white px-4 py-4"
         >
           {links.map(({ to, label }) => (
             <li key={to}>

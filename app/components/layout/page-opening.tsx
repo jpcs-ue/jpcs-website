@@ -37,8 +37,8 @@ export function PageOpening({
       aria-labelledby="page-heading"
       className={`relative flex items-center justify-center px-4 text-center ${
         isShort
-          ? "min-h-[max(26rem,60svh)] pt-12 pb-32 md:pt-28"
-          : "min-h-[max(32rem,88svh)] pt-16 pb-40 md:pt-32"
+          ? "min-h-[max(26rem,calc(60*var(--svh)))] pt-12 pb-32 md:pt-28"
+          : "min-h-[max(32rem,calc(88*var(--svh)))] pt-16 pb-40 md:pt-32"
       }`}
     >
       <Halftone />
@@ -48,7 +48,7 @@ export function PageOpening({
             ref={titleRef}
             id="page-heading"
             // Longer titles are smaller, so they fit on one line on phones.
-            style={{ fontSize: `min(${155 / title.length}vw, 24svh, 10rem)` }}
+            style={{ fontSize: `min(${155 / title.length}vw, calc(24 * var(--svh)), 10rem)` }}
             className="leading-[1.2] whitespace-nowrap text-white [-webkit-text-stroke:0.12em_#8a070a] [paint-order:stroke_fill]"
           >
             {title}

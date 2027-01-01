@@ -6,22 +6,22 @@
   position: relative;
   /* Keeps the z-indexes of the images inside the section. */
   isolation: isolate;
-  height: 340svh;
+  height: calc(340 * var(--svh));
   /* Room for the wave that hangs from the section above. */
-  padding-top: clamp(5rem, 18svh, 10rem);
+  padding-top: clamp(5rem, calc(18 * var(--svh)), 10rem);
 }
 
 .gallery-pinned {
   position: sticky;
   top: 0;
   display: flex;
-  height: 100svh;
+  height: calc(100 * var(--svh));
   align-items: center;
   justify-content: center;
 }
 
 .gallery-heading {
-  font-size: min(11vw, 20svh, 8rem);
+  font-size: min(11vw, calc(20 * var(--svh)), 8rem);
   line-height: 1.05;
   text-wrap: balance;
 }
@@ -34,13 +34,13 @@
 
 .gallery-frame {
   position: absolute;
-  width: min(var(--width) * 1.75vw, var(--width) * 2svh);
+  width: min(var(--width) * 1.75vw, var(--width) * calc(2 * var(--svh)));
   pointer-events: auto;
 }
 
 @media (width >= 48rem) {
   .gallery-frame {
-    width: min(var(--width) * 1vw, var(--width) * 2svh);
+    width: min(var(--width) * 1vw, var(--width) * calc(2 * var(--svh)));
   }
 }
 
@@ -48,7 +48,7 @@
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .gallery {
     height: auto;
-    padding-block: clamp(11rem, 38svh, 21rem) clamp(7rem, 24svh, 13rem);
+    padding-block: clamp(11rem, calc(38 * var(--svh)), 21rem) clamp(7rem, calc(24 * var(--svh)), 13rem);
   }
 
   .gallery-pinned {

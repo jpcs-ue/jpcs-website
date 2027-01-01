@@ -50,7 +50,7 @@ const flag = createDrawing(
 export function Goals() {
   return (
     // The padding leaves room for the waves of the sections around it.
-    <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 pt-[clamp(13rem,46svh,26rem)] pb-[calc(var(--wave-height)+4rem)] sm:px-6 md:grid-cols-2 md:gap-8 lg:gap-12 lg:px-8">
+    <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 pt-[clamp(13rem,calc(46*var(--svh)),26rem)] pb-[calc(var(--wave-height)+4rem)] sm:px-6 md:grid-cols-2 md:gap-8 lg:gap-12 lg:px-8">
       <Reveal>
         <Goal
           {...about.vision}

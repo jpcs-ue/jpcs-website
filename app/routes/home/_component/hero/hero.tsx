@@ -40,7 +40,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-svh items-center"
+      className="relative flex min-h-[calc(100*var(--svh))] items-center"
     >
       <CircuitPixels />
       <DitherWave />
@@ -52,7 +52,7 @@ export function Hero() {
           variants={container}
           initial="hidden"
           animate={isContentVisible ? "visible" : "hidden"}
-          className="flex w-full flex-col items-stretch px-4 py-[min(2.5rem,6svh)] text-center sm:px-6 md:py-24 lg:px-8"
+          className="flex w-full flex-col items-stretch px-4 py-[min(2.5rem,calc(6*var(--svh)))] text-center sm:px-6 md:py-24 lg:px-8"
         >
           <motion.hgroup data-animated variants={item}>
             <HeroTitle />
@@ -68,7 +68,7 @@ export function Hero() {
             variants={item}
             data-keep-clear
             data-fade-pointer
-            className="mx-auto mt-[min(1.25rem,3svh)] w-fit max-w-3xl text-balance font-mono text-xl text-muted md:text-2xl"
+            className="mx-auto mt-[min(1.25rem,calc(3*var(--svh)))] w-fit max-w-3xl text-balance font-mono text-xl text-muted md:text-2xl"
           >
             <HeroDescription />
           </motion.p>
@@ -77,7 +77,7 @@ export function Hero() {
             variants={item}
             data-keep-clear
             data-fade-pointer
-            className="mx-auto mt-[min(2rem,5svh)] flex w-fit flex-wrap justify-center gap-x-2 gap-y-3"
+            className="mx-auto mt-[min(2rem,calc(5*var(--svh)))] flex w-fit flex-wrap justify-center gap-x-2 gap-y-3"
           >
             <PixelButton to={hero.primaryLink.to} hasArrow>
               {hero.primaryLink.label}

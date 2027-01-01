@@ -46,7 +46,7 @@ function ToolGuide({ guide }: { guide: Guide[] }) {
     // The padding leaves room for the wave of the section above.
     <section
       aria-labelledby="guide-heading"
-      className="mx-auto w-full max-w-6xl px-4 pt-[clamp(13rem,46svh,26rem)] pb-24 sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-6xl px-4 pt-[clamp(13rem,calc(46*var(--svh)),26rem)] pb-24 sm:px-6 lg:px-8"
     >
       <Reveal>
         <h2

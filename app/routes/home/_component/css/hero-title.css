@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: center;
   /* Also limited by height, so the hero fits on phones held sideways. */
-  font-size: min(17vw, 24svh, 10rem);
+  font-size: min(17vw, calc(24 * var(--svh)), 10rem);
   line-height: 1.2;
   white-space: nowrap;
   /* Only the visible parts react to hover, not the empty space beside them. */
@@ -50,7 +50,7 @@
 }
 
 .hero-campus {
-  font-size: min(7vw, 9svh, 3.5rem);
+  font-size: min(7vw, calc(9 * var(--svh)), 3.5rem);
   line-height: 1.2;
   /* A white outline behind the letters, so they stand out from the pixels. */
   -webkit-text-stroke: 0.2em white;
@@ -83,7 +83,7 @@
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .hero-title {
     gap: 0.3em;
-    font-size: min(9vw, 14svh, 5rem);
+    font-size: min(9vw, calc(14 * var(--svh)), 5rem);
     white-space: normal;
   }
 

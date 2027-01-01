@@ -92,7 +92,10 @@ type FrameProps = {
 
 function Frame({ image, place, progress }: FrameProps) {
   const { side, offset, top, width, aspectRatio, drift } = place;
-  const y = useTransform(progress, [0, 1], [`${drift}vh`, `${-drift}vh`]);
+  const y = useTransform(
+    progress,
+    (value) => `calc(${drift * (1 - 2 * value)} * var(--svh))`,
+  );
 
   return (
     <motion.li

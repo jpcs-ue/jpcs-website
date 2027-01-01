@@ -3,14 +3,14 @@
  * while the extra height scrolls by. chapter.tsx moves its lines meanwhile.
  */
 .chapter-intro {
-  height: 320svh;
+  height: calc(320 * var(--svh));
 }
 
 .chapter-pinned {
   position: sticky;
   top: 0;
   display: flex;
-  height: 100svh;
+  height: calc(100 * var(--svh));
   align-items: center;
   /* Hides the lines at the sides, but lets the light shine out below. */
   overflow: clip visible;
@@ -19,7 +19,7 @@
 .chapter-heading {
   position: relative;
   /* Also limited by height, so it fits on phones held sideways. */
-  font-size: min(11.5vw, 28svh, 10rem);
+  font-size: min(11.5vw, calc(28 * var(--svh)), 10rem);
   line-height: 1.05;
   text-transform: uppercase;
   white-space: nowrap;
@@ -33,8 +33,8 @@
   position: absolute;
   top: 1.2em;
   right: 0;
-  width: min(100% - 5.65em, 35svh - 3rem);
-  width: round(down, min(100% - 5.65em, 35svh - 3rem), 14px);
+  width: min(100% - 5.65em, calc(35 * var(--svh)) - 3rem);
+  width: round(down, min(100% - 5.65em, calc(35 * var(--svh)) - 3rem), 14px);
 }
 
 /* Tall screens have more room below the heading. */
@@ -42,8 +42,8 @@
   .chapter-bulb {
     position: static;
     margin: 2.5rem auto 0;
-    width: min(44vw, 26svh);
-    width: round(down, min(44vw, 26svh), 14px);
+    width: min(44vw, calc(26 * var(--svh)));
+    width: round(down, min(44vw, calc(26 * var(--svh))), 14px);
   }
 }
 
@@ -74,6 +74,6 @@
 @media (prefers-reduced-motion: reduce) and (orientation: landscape),
   (scripting: none) and (orientation: landscape) {
   .chapter-heading {
-    padding-bottom: 20svh;
+    padding-bottom: calc(20 * var(--svh));
   }
 }

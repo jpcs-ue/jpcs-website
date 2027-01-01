@@ -141,7 +141,10 @@ export function usePixelLight({
 
   return {
     canvasRef,
-    moveLight: (event: PointerEvent<HTMLElement>) => turnOn(event),
+    // Not for fingers: they only pass by to scroll, and this would slow it down.
+    moveLight: (event: PointerEvent<HTMLElement>) => {
+      if (event.pointerType !== "touch") turnOn(event);
+    },
     lightCenter: () => turnOn(),
     turnOff() {
       light.current.isOn = false;

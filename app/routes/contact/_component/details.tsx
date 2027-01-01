@@ -102,7 +102,7 @@ export function Details() {
             title={details.mapLabel}
             loading="lazy"
             allowFullScreen
-            className="block h-[clamp(20rem,60svh,32rem)] w-full"
+            className="block h-[clamp(20rem,calc(60*var(--svh)),32rem)] w-full"
           />
         </EmbedCard>
       </Reveal>
