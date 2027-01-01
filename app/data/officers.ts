@@ -14,7 +14,7 @@ export type OfficerGroup = {
   rows: Officer[][];
 };
 
-/** Everyone on the about and officers pages, for the 2025-2026 school year. */
+/** Everyone on the about page, for the 2025-2026 school year. */
 export const officerGroups: OfficerGroup[] = [
   {
     title: "Chapter adviser",

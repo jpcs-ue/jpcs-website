@@ -17,6 +17,7 @@ export function Structure() {
     // Reaches behind the wave of the footer. data-red-section gives the
     // pointer pixels a dark color here.
     <section
+      id="officers"
       data-red-section
       aria-labelledby="structure-heading"
       className="relative -mb-(--wave-height) overflow-x-clip px-4 pt-16 pb-[calc(var(--wave-height)+5rem)] sm:px-6 md:pt-24 lg:px-8"

@@ -14,8 +14,7 @@ import "../css/pixel-corners.css";
 
 const links = [
   navigation.about,
-  navigation.events,
-  navigation.officers,
+  navigation.tools,
   navigation.contact,
 ];
 

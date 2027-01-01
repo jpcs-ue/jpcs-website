@@ -4,7 +4,10 @@ import { type RouteConfig, index, route } from "@react-router/dev/routes";
 export default [
   index("routes/home/route.tsx"),
   route("about", "routes/about/route.tsx"),
-  route("events", "routes/events/route.tsx"),
-  route("officers", "routes/officers/route.tsx"),
+  route("tools", "routes/tools/route.tsx"),
+  // Same addresses as on the previous website, so old links keep working.
+  route("tools/gwa", "routes/tools/gwa/route.tsx"),
+  route("tools/target", "routes/tools/target/route.tsx"),
+  route("tools/final", "routes/tools/final/route.tsx"),
   route("contact", "routes/contact/route.tsx"),
 ] satisfies RouteConfig;

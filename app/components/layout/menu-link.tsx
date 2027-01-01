@@ -5,14 +5,21 @@ type MenuLinkProps = {
   children: string;
   /** Sets the size and the space around the label. */
   className: string;
+  onClick?: () => void;
 };
 
 /** A link in the navigation. Its underline shows on hover and its own page. */
-export function MenuLink({ to, children, className }: MenuLinkProps) {
+export function MenuLink({
+  to,
+  children,
+  className,
+  onClick,
+}: MenuLinkProps) {
   return (
     <NavLink
       to={to}
       end={to === "/"}
+      onClick={onClick}
       className={`group flex items-center font-mono text-ink hover:text-brand aria-[current=page]:text-brand ${className}`}
     >
       <span className="relative">

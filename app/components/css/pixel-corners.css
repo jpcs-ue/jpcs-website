@@ -12,6 +12,17 @@
   );
 }
 
+/* The same for small things, like buttons. */
+.pixel-corners-small {
+  clip-path: polygon(
+    0 4px, 4px 4px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+
 /* A checkerboard of pixels in the text color. */
 .pixel-shadow {
   background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%)

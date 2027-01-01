@@ -1,7 +1,8 @@
 import { motionValue, useReducedMotion, useScroll } from "motion/react";
 import { useEffect, useRef } from "react";
 
-import { createDrawing, PixelDrawing } from "~/components/pixel/pixel-drawing";
+import { drawings } from "~/components/pixel/drawings";
+import { PixelDrawing } from "~/components/pixel/pixel-drawing";
 import { usePixelLight } from "~/components/pixel/pixel-light";
 import { PixelLightCanvas } from "~/components/pixel/pixel-light-canvas";
 import { PixelShadow } from "~/components/pixel/pixel-shadow";
@@ -19,63 +20,6 @@ const ORBIT_HEIGHT = 0.3;
 /** Size of a card at the back and at the front. */
 const BACK_SCALE = 0.65;
 const FRONT_SCALE = 1.05;
-
-const colors = { r: "#be1e2d", o: "#f05a28", y: "#ffe14d", g: "#52525b" };
-
-const drawings = {
-  calculator: createDrawing(
-    [
-      "rrrrrrrrrrrr",
-      "ryyyyyyyyyyr",
-      "ryyyyyyyyyyr",
-      "rrrrrrrrrrrr",
-      "rroorooroorr",
-      "rroorooroorr",
-      "rrrrrrrrrrrr",
-      "rroorooroorr",
-      "rroorooroorr",
-      "rrrrrrrrrrrr",
-      "rroorooryyrr",
-      "rroorooryyrr",
-      "rrrrrrrrrrrr",
-    ],
-    colors,
-  ),
-  target: createDrawing(
-    [
-      "....ooooo....",
-      "..ooooooooo..",
-      ".ooorrrrrooo.",
-      ".oorrrrrrroo.",
-      "oorrryyyrrroo",
-      "oorryyyyyrroo",
-      "oorryyryyrroo",
-      "oorryyyyyrroo",
-      "oorrryyyrrroo",
-      ".oorrrrrrroo.",
-      ".ooorrrrrooo.",
-      "..ooooooooo..",
-      "....ooooo....",
-    ],
-    colors,
-  ),
-  cap: createDrawing(
-    [
-      "......rrrr......",
-      "....rrrrrrrr....",
-      "..rrrrrrrrrrrr..",
-      "rrrrrrrrrrrrrrrr",
-      "..rrrrrrrrrrrr.o",
-      "....rrrrrrrr...o",
-      "...g..rrrr..g..o",
-      "...ggg....ggg..o",
-      "...gggggggggg..y",
-      "....gggggggg..yy",
-      "......gggg....yy",
-    ],
-    colors,
-  ),
-};
 
 /** The drawings on the cards are always complete. */
 const complete = motionValue(1);

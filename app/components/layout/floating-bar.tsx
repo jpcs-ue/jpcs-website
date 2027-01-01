@@ -18,8 +18,7 @@ import { useMenuState } from "./use-menu-state";
 const links = [
   navigation.home,
   navigation.about,
-  navigation.events,
-  navigation.officers,
+  navigation.tools,
   navigation.contact,
 ];
 

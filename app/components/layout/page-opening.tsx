@@ -12,13 +12,22 @@ const TITLE_SECONDS = 1.1;
 /** Size of the squares that build the title. */
 const TITLE_PIXEL_SIZE = 12;
 
-type PageOpeningProps = { title: string; description: string };
+type PageOpeningProps = {
+  title: string;
+  description: string;
+  /** Leaves room for the start of the section below on the first screen. */
+  isShort?: boolean;
+};
 
 /**
  * The page title on dots that turn into the section below, which needs a dark
  * maroon background.
  */
-export function PageOpening({ title, description }: PageOpeningProps) {
+export function PageOpening({
+  title,
+  description,
+  isShort = false,
+}: PageOpeningProps) {
   const { titleRef, pixelsRef } = usePixelEntrance();
 
   return (
@@ -26,7 +35,11 @@ export function PageOpening({ title, description }: PageOpeningProps) {
     <section
       data-red-section
       aria-labelledby="page-heading"
-      className="relative flex min-h-[max(32rem,88svh)] items-center justify-center px-4 pt-16 pb-40 text-center md:pt-32"
+      className={`relative flex items-center justify-center px-4 text-center ${
+        isShort
+          ? "min-h-[max(26rem,60svh)] pt-12 pb-32 md:pt-28"
+          : "min-h-[max(32rem,88svh)] pt-16 pb-40 md:pt-32"
+      }`}
     >
       <Halftone />
       <div data-fade-pointer className="relative">

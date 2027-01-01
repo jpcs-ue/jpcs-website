@@ -5,6 +5,8 @@ const variants = {
   grid: "pixel-pattern-grid",
   /** Small crosses on dark maroon. */
   crosses: "pixel-pattern-crosses",
+  /** Outlines like the keys of a calculator on dark maroon. */
+  keys: "pixel-pattern-keys",
   /** Wide diagonal stripes on red. */
   stripes: "pixel-pattern-stripes",
   /** Lines that go up and down on orange. */

@@ -11,8 +11,7 @@ import { MenuLink } from "./menu-link";
 const links = [
   navigation.home,
   navigation.about,
-  navigation.events,
-  navigation.officers,
+  navigation.tools,
   navigation.contact,
 ];
 
@@ -66,6 +65,8 @@ export function PhoneMenu() {
             <li key={to}>
               <MenuLink
                 to={to}
+                // Right away, because the next page can take a moment to load.
+                onClick={() => setOpenedOn(undefined)}
                 className="min-h-14 px-4 text-2xl -outline-offset-4 [@media(height<30rem)]:min-h-12"
               >
                 {label}

@@ -1,13 +1,5 @@
-import { useScroll } from "motion/react";
-import { type ReactNode, useRef } from "react";
-
-import { Bracket } from "~/components/pixel/bracket";
-import { PixelCard } from "~/components/pixel/pixel-card";
-import {
-  createDrawing,
-  type Drawing,
-  PixelDrawing,
-} from "~/components/pixel/pixel-drawing";
+import { LinkCard } from "~/components/pixel/link-card";
+import { createDrawing } from "~/components/pixel/pixel-drawing";
 import { PixelPattern } from "~/components/pixel/pixel-pattern";
 import { Reveal } from "~/components/ui/reveal";
 import { contact, site } from "~/data/content";
@@ -75,7 +67,7 @@ export function Details() {
       </Reveal>
       <address className="mx-auto mt-12 grid max-w-6xl gap-8 not-italic md:mt-16 md:grid-cols-2 lg:gap-12">
         <Reveal>
-          <Card
+          <LinkCard
             title={details.addressLabel}
             drawing={pin}
             color="bg-[#faae40] text-[#18181b]"
@@ -88,10 +80,10 @@ export function Details() {
                 {line}
               </span>
             ))}
-          </Card>
+          </LinkCard>
         </Reveal>
         <Reveal delay={0.15}>
-          <Card
+          <LinkCard
             title={details.emailLabel}
             drawing={envelope}
             color="bg-brand text-on-brand"
@@ -100,7 +92,7 @@ export function Details() {
             action={details.emailAction}
           >
             <span className="wrap-anywhere">{site.email}</span>
-          </Card>
+          </LinkCard>
         </Reveal>
       </address>
       <Reveal className="mx-auto mt-8 max-w-6xl lg:mt-12">
@@ -115,66 +107,5 @@ export function Details() {
         </EmbedCard>
       </Reveal>
     </section>
-  );
-}
-
-type CardProps = {
-  title: string;
-  drawing: Drawing;
-  color: string;
-  lightColors: string[];
-  href: string;
-  /** What the link does. */
-  action: string;
-  children: ReactNode;
-};
-
-function Card({
-  title,
-  drawing,
-  color,
-  lightColors,
-  href,
-  action,
-  children,
-}: CardProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.95", "start 0.5"],
-  });
-
-  return (
-    <div ref={ref} className="group h-full">
-      <PixelCard
-        className={`flex flex-col items-start p-7 md:p-8 lg:p-12 ${color}`}
-        lightColors={lightColors}
-      >
-        <PixelDrawing
-          drawing={drawing}
-          progress={scrollYProgress}
-          className="relative h-24 md:h-30"
-        />
-        <h3 className="relative mt-8 text-3xl leading-none lg:text-4xl">
-          {title}
-        </h3>
-        <p className="relative mt-4 mb-6 text-lg leading-relaxed md:text-xl">
-          {children}
-        </p>
-        {/* Covers the whole card, so all of it can be tapped. */}
-        <a
-          href={href}
-          className="mt-auto flex min-h-12 items-center font-mono text-xl outline-none after:absolute after:inset-0 after:-outline-offset-8 after:outline-current focus-visible:after:outline-2 md:text-2xl"
-        >
-          <span className="relative flex items-center gap-3">
-            {action}
-            <Bracket
-              isClosing
-              className="h-4 transition-[translate] duration-200 ease-[steps(4)] group-hover:translate-x-2 motion-reduce:transition-none"
-            />
-          </span>
-        </a>
-      </PixelCard>
-    </div>
   );
 }

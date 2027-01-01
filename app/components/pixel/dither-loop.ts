@@ -57,6 +57,9 @@ export function startDitherLoop(
   };
 
   const resizeObserver = new ResizeObserver(() => {
+    // The size is 0 when the page is about to change.
+    if (area.clientWidth === 0 || area.clientHeight === 0) return;
+
     if (pixelSize) {
       fitPixelCanvas(canvas, area.clientWidth, area.clientHeight, pixelSize);
       paint = createPainter(context, canvas.width, canvas.height);
