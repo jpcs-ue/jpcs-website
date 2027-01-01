@@ -1,0 +1,79 @@
+.grid-pattern {
+  --cell: 3rem;
+  position: relative;
+  /* Continues the grid behind the wave of the footer. */
+  margin-bottom: calc(var(--wave-height) * -1);
+  padding-bottom: var(--wave-height);
+}
+
+.grid-pattern-lines,
+.grid-pattern-light {
+  /* Draws the top and left edge of every cell. */
+  background-image:
+    linear-gradient(var(--line-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-color) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+}
+
+.grid-pattern-lines {
+  position: absolute;
+  inset: 0;
+  z-index: -30;
+  overflow: hidden;
+  pointer-events: none;
+  /* Centers a cell. */
+  background-position: 50% 0;
+  --line-color: color-mix(in oklab, var(--color-line) 55%, transparent);
+}
+
+/*
+ * Colors the lines around the pointer. It is a small moving square, so only
+ * that part of the page is repainted.
+ */
+.grid-pattern-light {
+  --line-color: var(--color-accent);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24rem;
+  height: 24rem;
+  opacity: 0;
+  mask-image: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .grid-pattern:hover .grid-pattern-light {
+    opacity: 1;
+  }
+}
+
+.grid-pattern-cell {
+  position: absolute;
+  top: calc(var(--row) * var(--cell));
+  left: calc(50% - var(--cell) / 2 + var(--column) * var(--cell));
+  width: var(--cell);
+  height: var(--cell);
+  opacity: 0;
+  animation: grid-pattern-glow 6s var(--delay) ease-in-out infinite;
+}
+
+@keyframes grid-pattern-glow {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-pattern-cell {
+    opacity: 0.08;
+    animation: none;
+  }
+}

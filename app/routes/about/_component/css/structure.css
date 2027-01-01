@@ -1,0 +1,16 @@
+/* A dotted line behind the cards, from the first group to the last. */
+.structure-line {
+  position: absolute;
+  top: 0;
+  bottom: 4rem;
+  left: calc(50% - 4px);
+  width: 8px;
+  color: #ffe14d;
+}
+
+/* Without scroll effects, show the whole line. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .structure-line {
+    clip-path: none !important;
+  }
+}

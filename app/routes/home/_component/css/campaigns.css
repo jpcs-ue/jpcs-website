@@ -1,0 +1,102 @@
+.campaigns {
+  position: relative;
+  /* Room for the wave that rises from the section below. */
+  padding-bottom: clamp(6rem, 18svh, 10rem);
+}
+
+/*
+ * Hides the grid of the page. A separate layer, so the pointer pixels still
+ * show above it.
+ */
+.campaigns::before {
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  background: var(--color-surface);
+  content: "";
+}
+
+.campaigns-heading {
+  font-size: min(9vw, 5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/*
+ * The stage stays pinned while the scene scrolls by. campaigns.tsx sets the
+ * exact height of the scene and moves everything on the stage.
+ */
+.campaigns-scene {
+  height: 400svh;
+}
+
+.campaigns-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  /* The grid of images is taller than the stage. */
+  overflow: clip visible;
+}
+
+.campaigns-image,
+.campaigns-folder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.campaigns-folder-front {
+  z-index: 1;
+}
+
+/* Shown by campaigns.tsx once the folder has closed. */
+.campaigns-label {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  padding-inline: 1rem;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+}
+
+/* Without scroll effects, show a plain grid. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .campaigns-scene,
+  .campaigns-stage {
+    position: static;
+    height: auto;
+  }
+
+  .campaigns-folder {
+    display: none;
+  }
+
+  .campaigns-images {
+    display: grid;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 0 1rem 3rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .campaigns-image {
+    position: static;
+    aspect-ratio: 4 / 3;
+  }
+
+  .campaigns-label {
+    position: static;
+    padding-bottom: 5rem;
+    opacity: 1;
+  }
+
+  @media (width >= 48rem) {
+    .campaigns-images {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

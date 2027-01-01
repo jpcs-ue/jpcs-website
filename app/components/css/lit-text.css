@@ -1,0 +1,6 @@
+/* Without scroll effects, the whole text is readable. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .lit-word {
+    opacity: 1 !important;
+  }
+}

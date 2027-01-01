@@ -1,0 +1,115 @@
+.team {
+  max-width: 76rem;
+  margin-inline: auto;
+  /* The top leaves room for the wave that hangs from the section above. */
+  padding: clamp(13rem, 46svh, 26rem) 1rem 6rem;
+}
+
+@media (width >= 48rem) {
+  .team {
+    padding-inline: 2rem;
+  }
+}
+
+.team-heading {
+  font-size: min(11vw, 20svh, 7rem);
+  line-height: 1.05;
+}
+
+/*
+ * The parts sit on a grid, so long texts push the others away. The margins
+ * and overlaps make it look scattered. team.tsx moves each part on scroll.
+ */
+.team-member {
+  position: relative;
+  /* Keeps the z-indexes of the parts together. */
+  isolation: isolate;
+  display: grid;
+  margin-block: 5rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+  align-items: start;
+}
+
+.team-part {
+  position: relative;
+  min-width: 0;
+}
+
+.team-name-text {
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  line-height: 1;
+  color: var(--color-brand);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  /* An outline, so it stays readable over the photo. */
+  -webkit-text-stroke: 0.16em white;
+  paint-order: stroke fill;
+}
+
+/* Phones: the photo first, then pairs of cards. */
+.team-photo { grid-area: 1 / 1 / auto / span 5; }
+.team-role { grid-area: 1 / 4 / auto / -1; align-self: end; margin-bottom: 1.5rem; }
+.team-name { grid-area: 2 / 1 / auto / -1; margin-top: -1.5rem; }
+.team-year { grid-area: 3 / 1 / auto / span 3; }
+.team-hobbies { grid-area: 3 / 4 / auto / -1; margin-top: 2rem; }
+.team-career { grid-area: 4 / 1 / auto / span 5; }
+.team-motto { grid-area: 5 / 2 / auto / -1; }
+
+.team-member-right .team-photo { grid-column: 2 / -1; }
+.team-member-right .team-role { grid-column: 1 / span 3; }
+.team-member-right .team-name { text-align: right; }
+.team-member-right .team-year { margin-top: 2rem; }
+.team-member-right .team-hobbies { margin-top: 0; }
+.team-member-right .team-career { grid-column: 2 / -1; }
+.team-member-right .team-motto { grid-column: 1 / span 5; }
+
+.team-member-center .team-photo { grid-column: 1 / span 5; }
+
+/* Tablets, computers and phones held sideways. */
+@media (width >= 40rem) {
+  .team-member {
+    margin-block: 8rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.75rem clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  /* Photo on the left, cards on the right. */
+  .team-photo { grid-area: 1 / 1 / span 4 / span 5; }
+  .team-name { grid-area: 1 / 5 / auto / -1; margin-top: 2rem; }
+  .team-role { grid-area: 2 / 6 / auto / span 4; margin-bottom: 0; align-self: start; }
+  .team-year { grid-area: 2 / 10 / auto / span 3; margin-top: 3rem; }
+  .team-hobbies { grid-area: 3 / 5 / auto / span 4; margin-top: 0; }
+  .team-career { grid-area: 3 / 9 / auto / span 4; margin-top: 2.5rem; }
+  .team-motto { grid-area: 4 / 6 / auto / span 5; }
+
+  /* Photo on the right, cards on the left. */
+  .team-member-right .team-photo { grid-column: 8 / -1; }
+  .team-member-right .team-name { grid-column: 1 / span 8; }
+  .team-member-right .team-role { grid-column: 4 / span 4; margin-top: 2.5rem; }
+  .team-member-right .team-year { grid-column: 1 / span 3; margin-top: 0; }
+  .team-member-right .team-hobbies { grid-column: 1 / span 4; margin-top: 2rem; }
+  .team-member-right .team-career { grid-column: 5 / span 4; }
+  .team-member-right .team-motto { grid-column: 3 / span 5; }
+
+  /* Photo in the middle, cards all around it. */
+  .team-member-center .team-photo { grid-area: 1 / 5 / span 3 / span 4; }
+  .team-member-center .team-role { grid-area: 1 / 1 / auto / span 4; margin-top: 3rem; }
+  .team-member-center .team-year { grid-area: 1 / 10 / auto / span 3; margin-top: 1rem; }
+  .team-member-center .team-hobbies { grid-area: 2 / 8 / auto / span 4; margin-top: 1rem; }
+  .team-member-center .team-career { grid-area: 2 / 2 / auto / span 4; margin-top: 2rem; }
+  .team-member-center .team-name { grid-area: 3 / 1 / auto / -1; align-self: end; margin-top: 4rem; text-align: center; }
+  .team-member-center .team-motto { grid-area: 4 / 5 / auto / span 5; }
+}
+
+/* The button follows closely. */
+.team-member:last-of-type {
+  margin-bottom: 4rem;
+}
+
+/* Without scroll effects, every part stays in its place on the grid. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .team-part {
+    transform: none !important;
+  }
+}

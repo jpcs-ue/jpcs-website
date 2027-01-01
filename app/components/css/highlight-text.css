@@ -1,0 +1,32 @@
+/*
+ * Looks like text being selected: a red bar with an orange pixel at its end
+ * sweeps over each line. The link or button around it has the class "group".
+ */
+.highlight-text {
+  display: block;
+  width: fit-content;
+  margin-left: -6px;
+  padding: 1px 18px 1px 6px;
+  background: linear-gradient(
+      90deg,
+      var(--color-brand) calc(100% - 8px),
+      #faae40 0
+    )
+    0 0 / 0 100% no-repeat;
+  transition:
+    background-size 0.3s steps(10),
+    color 0s;
+  /* One line after the other. The text turns white once the bar is halfway. */
+  transition-delay: calc(var(--line) * 70ms), calc(var(--line) * 70ms + 150ms);
+}
+
+.group:is(:hover, :focus-visible, :active) .highlight-text {
+  background-size: 100% 100%;
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-text {
+    transition: none;
+  }
+}

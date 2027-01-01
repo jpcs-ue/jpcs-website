@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/*
+ * Each font has a single weight. Declaring the full range stops browsers from
+ * drawing a fake bold on top of it.
+ */
+@font-face {
+  font-family: "Cutcircuit";
+  src:
+    url("/Cutcircuit-Regular.otf") format("opentype"),
+    url("/Cutcircuit-Regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bitkada";
+  src:
+    url("/Bitkada-Regular.otf") format("opentype"),
+    url("/Bitkada-Regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  /* Titles, subtitles and small labels, then body text. */
+  --font-title: "Cutcircuit", "Tektur", "Impact", sans-serif;
+  --font-mono: "Bitkada", "Pixelify Sans", "Consolas", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /*
+   * Site palette: white and grays, with red (brand) for actions and orange
+   * (accent) for highlights. Dark values are overridden below.
+   */
+  --color-surface: #ffffff;
+  --color-raised: #f4f4f5;
+  --color-line: #d4d4d8;
+  --color-ink: #18181b;
+  --color-muted: #52525b;
+  --color-brand: #be1e2d;
+  --color-brand-hover: #990a0d;
+  --color-on-brand: #ffffff;
+  --color-accent: #c2410c;
+}
+
+@layer base {
+  :root {
+    color-scheme: only light;
+    /* Height of the dithered waves between sections. */
+    --wave-height: clamp(10rem, 36svh, 20rem);
+  }
+
+  /*
+   * Dark mode is off for now. To use it, put data-theme="dark" on the <html>
+   * element in root.tsx.
+   */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-surface: #18181b;
+    --color-raised: #232327;
+    --color-line: #3f3f46;
+    --color-ink: #f4f4f5;
+    --color-muted: #b0b0b8;
+    --color-brand: #ff7468;
+    --color-brand-hover: #ff958b;
+    --color-on-brand: #18181b;
+    --color-accent: #faae40;
+  }
+
+  body {
+    @apply bg-surface text-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-title;
+  }
+
+  ::selection {
+    background: #ffe14d;
+    /* Set here because gradient text is transparent. */
+    color: #18181b;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
